@@ -14,13 +14,14 @@ import errno
 import shutil
 import subprocess
 import sys
-import tempfile
 import time
 import uuid
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import load_config, resolve, log_error, decode_console
+import engkit_bootstrap  # noqa: F401,E402  (engkit on sys.path during migration)
+from engkit.compat import _script_safe, _short_path, safe_tmpdir  # noqa: E402,F401
 
 import ezdxf
 
@@ -72,39 +73,6 @@ def read_valid_dxf(path):
     except Exception as e:  # noqa: BLE001
         return "DXF_INVALID", f"ezdxf: {type(e).__name__}: {e}", None
     return "DXF_VALID", "", doc
-
-
-def _short_path(p):
-    """8.3 short path (removes spaces / non-ASCII when the volume supports it)."""
-    try:
-        import ctypes
-        buf = ctypes.create_unicode_buffer(1024)
-        n = ctypes.windll.kernel32.GetShortPathNameW(str(p), buf, 1024)
-        return buf.value if n else str(p)
-    except Exception:  # noqa: BLE001
-        return str(p)
-
-
-def _script_safe(p):
-    s = str(p)
-    return s.isascii() and " " not in s
-
-
-def safe_tmpdir(logs):
-    """A temp folder whose path is ASCII and has no spaces: the SAVEAS filename prompt splits on
-    spaces and the script is read with the ANSI code page, so the temp target must be plain."""
-    token = hashlib.sha256(str(Path(logs).resolve()).encode()).hexdigest()[:16]
-    cands = [logs / "tmp", Path(tempfile.gettempdir()) / "dwg_batch_tool" / token,
-             Path(os.environ.get("PUBLIC", r"C:\Users\Public")) / "dwg_batch_tool" / token]
-    for c in cands:
-        try:
-            c.mkdir(parents=True, exist_ok=True)
-        except OSError:
-            continue
-        for form in (c, Path(_short_path(c))):
-            if _script_safe(form) and os.access(form, os.W_OK):
-                return form
-    raise OSError("no script-safe temp folder (ASCII, no spaces) available")
 
 
 def publish_dxf(source, destination):

@@ -6,6 +6,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import resolve, log_error
+import engkit_bootstrap  # noqa: F401,E402  (engkit on sys.path during migration)
+from engkit.paths import ensure_output_outside_inputs, is_within  # noqa: E402
 import env_check
 import batch_convert
 import analyze_dxf
@@ -29,15 +31,14 @@ def run_multiformat(cfg, inputs=None, log=None, progress=None, stop_event=None, 
     out = resolve(cfg, 'output_dir').resolve()
     sources = [Path(p).resolve() for p in (inputs or [resolve(cfg, 'input_dir')])]
     if compare: sources.append(Path(compare).resolve())
-    if any(p == out or p.is_relative_to(out) for p in sources):
-        raise ValueError('Output must not contain the input folder or equal a selected input')
+    ensure_output_outside_inputs(out, sources)
     routes = {'.ifc': 'ifc', '.xlsx': 'excel', '.xlsm': 'excel', '.csv': 'excel', '.pdf': 'pdf', '.docx': 'docx', '.xml': 'navisworks', '.html': 'navisworks', '.htm': 'navisworks', '.dwg': 'cad', '.dxf': 'cad', '.nwd': 'unsupported'}
     files = set()
     for source in sources:
         if not source.exists(): raise FileNotFoundError(source)
         iterator = (source.rglob('*') if cfg.get('recursive', True) else source.glob('*')) if source.is_dir() else [source]
         for p in iterator:
-            if p.is_file() and not p.is_relative_to(out) and (p.suffix.lower() in routes or not source.is_dir()): files.add(p)
+            if p.is_file() and not is_within(p, out) and (p.suffix.lower() in routes or not source.is_dir()): files.add(p)
     if compare: files.add(Path(compare).resolve())
     files = sorted(files)
     import revision_meta

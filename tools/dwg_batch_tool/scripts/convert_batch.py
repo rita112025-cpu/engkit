@@ -25,6 +25,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import parallel
 from common import resolve, log_error, decode_console
 from convert_single import sha256, safe_tmpdir, _terminate, install_dxf, mtime_or_none, note_retained
+import engkit_bootstrap  # noqa: F401,E402  (engkit on sys.path during migration)
+from engkit.compat import _ansi_ok  # noqa: E402
+from engkit.paths import require_writable  # noqa: E402
 
 OPEN_RE = re.compile(r"DWGBATCH_OPEN_(\d+)\|([^|\r\n]*)\|")
 DONE_RE = re.compile(r"DWGBATCH_DONE_(\d+)_")
@@ -33,13 +36,6 @@ DONE_RE = re.compile(r"DWGBATCH_DONE_(\d+)_")
 def _new_rec(dwg, dxf):
     return dict(source=str(dwg), output=str(dxf), status="", return_code=None,
                 file_size=0, elapsed_seconds=0.0, error="")
-
-
-def _ansi_ok(s):
-    try:
-        return s.encode("mbcs").decode("mbcs") == s and '"' not in s
-    except Exception:  # noqa: BLE001
-        return False
 
 
 class _Locked(Exception):
@@ -264,8 +260,7 @@ def convert_many(items, accore, cfg, timeout=300, overwrite=False, stop_event=No
                 jobs.append(dict(rec=rec, skip=True, index=idx))
                 continue
             dxf.parent.mkdir(parents=True, exist_ok=True)
-            if not os.access(dxf.parent, os.W_OK):
-                raise PermissionError(f"no write permission: {dxf.parent}")
+            require_writable(dxf.parent)
             spath = str(dwg).replace("\\", "/")
             if not _ansi_ok(spath):  # not representable in the ANSI script: use a read-only copy
                 cp = tmpdir / f"in_{uuid.uuid4().hex[:8]}.dwg"
