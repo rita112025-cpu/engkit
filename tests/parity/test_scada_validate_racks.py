@@ -25,6 +25,7 @@ CASES = [
     ("missing_column", "missing_column.csv"),
     ("unreadable_file", None),
     ("room_cache", "room_cache.csv"),
+    ("numbers", "numbers.csv"),
 ]
 
 

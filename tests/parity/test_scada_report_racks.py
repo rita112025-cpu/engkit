@@ -31,6 +31,7 @@ CASES = [
     ("sow_v6_no_openpyxl", "SCADA_Racks_SoW_V6.csv", [], True),
     ("empty_rows", "empty_rows.csv", [], False),
     ("room_cache", "room_cache.csv", [], False),
+    ("numbers", "numbers.csv", ["--force"], False),
     ("locked_xlsx", "SCADA_Racks_SoW_V6.csv", [], False),
 ]
 LOCKED_OLD = b"OLD WORKBOOK"
