@@ -14,6 +14,7 @@ from typing import Any
 import pytest
 
 from golden import normalize, run_script
+from scada_inputs import prepare
 
 openpyxl = pytest.importorskip("openpyxl")
 
@@ -29,6 +30,7 @@ CASES = [
     ("synthetic_errors_force", "synthetic_errors.csv", ["--force"], False),
     ("sow_v6_no_openpyxl", "SCADA_Racks_SoW_V6.csv", [], True),
     ("empty_rows", "empty_rows.csv", [], False),
+    ("room_cache", "room_cache.csv", [], False),
 ]
 
 
@@ -60,6 +62,7 @@ def test_report_racks_matches_golden(name: str, input_name: str, extra: list[str
     work.mkdir()
     csv_path = work / input_name
     shutil.copyfile(inputs_dir / TOOL / input_name, csv_path)
+    prepare(input_name, work)
     env: dict[str, str] = {}
     if no_openpyxl:
         fake = tmp_path / "fake_site" / "openpyxl"

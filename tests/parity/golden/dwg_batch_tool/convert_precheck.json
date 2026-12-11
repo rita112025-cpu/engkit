@@ -1,0 +1,41 @@
+{
+  "copies_left": [],
+  "errors_log": [
+    "<WORK>\\in\\a.dwg -> DXF_INVALID rc=0 DXF not produced or 0 bytes",
+    "<WORK>\\in\\🙂 圖.dwg -> DXF_INVALID rc=0 DXF not produced or 0 bytes",
+    "<WORK>\\in\\c.dwg -> ERROR rc=None PermissionError: no write permission: <WORK>\\out\\locked"
+  ],
+  "launched": [
+    {
+      "copy_exists_during_run": false,
+      "source": "a.dwg",
+      "uses_copy": false
+    },
+    {
+      "copy_exists_during_run": true,
+      "source": "🙂 圖.dwg",
+      "uses_copy": true
+    }
+  ],
+  "results": [
+    {
+      "error": "DXF not produced or 0 bytes",
+      "output": "<WORK>\\out\\a.dxf",
+      "source": "<WORK>\\in\\a.dwg",
+      "status": "DXF_INVALID"
+    },
+    {
+      "error": "DXF not produced or 0 bytes",
+      "output": "<WORK>\\out\\smile.dxf",
+      "source": "<WORK>\\in\\🙂 圖.dwg",
+      "status": "DXF_INVALID"
+    },
+    {
+      "error": "PermissionError: no write permission: <WORK>\\out\\locked",
+      "output": "<WORK>\\out\\locked\\c.dxf",
+      "source": "<WORK>\\in\\c.dwg",
+      "status": "ERROR"
+    }
+  ],
+  "sources_unchanged": true
+}

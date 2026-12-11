@@ -13,6 +13,7 @@ from typing import Any
 import pytest
 
 from golden import normalize, run_script
+from scada_inputs import prepare
 
 TOOL = "scada_rack_dynamo"
 
@@ -23,6 +24,7 @@ CASES = [
     ("empty_rows", "empty_rows.csv"),
     ("missing_column", "missing_column.csv"),
     ("unreadable_file", None),
+    ("room_cache", "room_cache.csv"),
 ]
 
 
@@ -36,6 +38,7 @@ def test_validate_racks_matches_golden(name: str, input_name: str | None, tmp_pa
     else:
         csv_path = tmp_path / input_name
         shutil.copyfile(inputs_dir / TOOL / input_name, csv_path)
+        prepare(input_name, tmp_path)
 
     result = run_script(script, [str(csv_path)], cwd=tmp_path)
 
