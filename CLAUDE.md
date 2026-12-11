@@ -44,7 +44,7 @@ engkit/
 - `paths.py`：相對路徑以專案根為基準；輸出目錄位於輸入目錄內時自動排除輸出樹；中文與空白路徑的 ASCII 暫存檔名策略（優先 `output\logs\tmp`，其次 8.3 短路徑、`%TEMP%`、`C:\Users\Public`）；長路徑、鎖定、無寫入權限的錯誤可追蹤（處理存在、真實案例未測的事實保留）。
 - `hashing.py`：SHA-256 計算與「轉檔前後比對」流程；檔案索引含 SHA-256 與 UTC 時間；**來源檔唯讀承諾**：任何 engkit API 不得開啟來源檔寫入。
 - `logs.py`：`errors.log` 欄位固定 file、stage、exception type、message；單一項目失敗記錄後繼續批次；GUI/CLI 分別由呼叫端決定呈現。
-- `exporters.py`：CSV/JSON 逐列寫、標準 CSV 無資料仍輸出表頭；HTML 報表樣板化；Excel 需要 openpyxl，缺少時記 `SKIPPED_DEPENDENCY` 並仍產生其他輸出（沿用 scada-rack-dynamo 的 `report_racks.py` 行為）；覆寫單一檔案失敗時保留舊版。
+- `exporters.py`：CSV 逐列寫、標準 CSV 無資料仍輸出表頭；覆寫單一檔案失敗時保留舊版。Excel 需要 openpyxl，缺少時仍產生其他輸出，**訊息由各工具沿用原行為**：scada-rack-dynamo 的 `report_racks.py` 印「保留舊檔：未安裝 openpyxl（不會自動安裝）」，dwg_batch_tool 記 `SKIPPED_DEPENDENCY`（2026-12-11 決策 D-11）。HTML 各工具版型不同，不統一樣板（SEMANTIC_DIFFS E-5）。
 - `geometry.py`：偏移（模型內部座標方向 mm）、逆時針旋轉（以中心）、正交路徑段工具；**不做單位換算、不從名稱猜數值**。
 - `validators.py`：缺欄/缺編號/重複編號/非有限數字為「錯誤」（exit 1）；備註待確認、關鍵字未命中、找不到模型為「警告」（不影響 exit）；對應 scada-rack-dynamo `validate_racks.py` 的分類。
 - `cli.py`：`engkit validate <tool> <input>`、`engkit report <tool> <input> [--out DIR]`、`engkit hash <files...>`、`engkit env-check <tool>`；每個子命令 exit code 語意：0 成功、1 資料錯誤、3 環境缺失。

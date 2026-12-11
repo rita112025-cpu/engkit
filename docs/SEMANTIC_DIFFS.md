@@ -49,3 +49,15 @@
 | P-6 | 寫入權限 | dwg `convert_batch`：`os.access(W_OK)` 失敗 → `PermissionError("no write permission: <資料夾>")`；`batch_convert` 以寫入探測檔 `.write_test` 確認 | `paths.require_writable` 對應前者；探測檔做法不同，不切換 |
 | P-7 | 長路徑 | dwg 沒有專門處理（無 `\\?\` 前綴、無 MAX_PATH 檢查）；長路徑造成的 mkdir 失敗由 safe_tmpdir 略過該候選 | engkit 不新增長路徑處理；以「mkdir 失敗略過」的既有行為測試 |
 | P-8 | 相對路徑基準 | dwg `common.resolve`（S2 C-4）；scada 預設 CSV 以腳本資料夾為準；MEP `paths.output_root` 以專案根或 `MEP_OUTPUT_ROOT` 為準，且限制 run_id／檔名白名單、防 `..` 逸出 | 不新增 paths 版本（沿用 `config.resolve_path`）。scada 與 MEP 不在 S3 切換；MEP 的輸出沙箱屬其安全承諾，保留在原工具 |
+
+## S4：exporters
+
+| # | 項目 | 現況 | engkit 決策 |
+|---|---|---|---|
+| E-1 | 標準 CSV 寫出 | dwg 四處相同：`utf-8-sig`、`newline=""`、`DictWriter(extrasaction="ignore")`、先寫表頭（無資料也寫）、`\r\n`。差別只在是否先建上層資料夾：`analyze_dxf.write_csv`、`find_scada._write` 不建；`layerstd.write_csv`、`engineering_data.Store._csv` 建。`layerstd.write_csv` 參數順序為 `(path, fields, rows)` 且回傳路徑 | `exporters.write_csv(path, rows, fields, make_parents=False)`；四處切換，`layerstd` 與 `Store._csv` 保留原函式名作為薄包裝並傳 `make_parents=True` |
+| E-2 | 不收 extrasaction 的 CSV | dwg `dwgdiff` 用 `DictWriter` 但**不**忽略多餘欄位（多出鍵會拋例外）；`textbatch`、`titleblock_batch`、`fontfix_batch` 以開著的檔案逐筆附加 | 不切換（語意不同，或是串流附加而非一次寫出） |
+| E-3 | revit-crosscheck CSV | `csv.writer` 寫中文欄名、`utf-8-sig`、無 extrasaction 概念 | S8 再評估 |
+| E-4 | 原子替換 | scada `replace_atomically`：同資料夾 `.<檔名>.tmp` → `os.replace`；任何失敗保留舊檔並刪暫存；例外往外拋。dwg `pipeline._publish` 是**多檔交易**（先搬舊檔到 staging/old、失敗全部還原） | `exporters.replace_atomically` 照 scada；dwg `_publish` 屬多檔交易，不收 |
+| E-5 | HTML 報表 | scada 儀表板（`_table` 輔助、CSS 變數、深色模式）、dwg `layerstd.render_html`（卡片＋多表）、revit-cc `write_html`（f-string 整頁）、MEP `report.py` 各自獨立，共用部分只有 `html.escape` | **不統一樣板**：合併會改變輸出位元組，違反行為保持。計畫 S4「HTML 樣板參數化」不執行，記錄為決策 |
+| E-6 | 缺 openpyxl | scada：印「`<檔名>: 保留舊檔：未安裝 openpyxl（不會自動安裝）`」、該檔計失敗、另一檔照常更新、exit 1；dwg：記 `SKIPPED_DEPENDENCY` | 照原行為（D-11）；engkit 不產生依賴訊息，`replace_atomically` 把 ImportError 原樣拋給呼叫端 |
+| E-7 | JSON 寫出 | dwg `analyze_dxf`（`ensure_ascii=False`、含 `default`）、`pipeline`（無縮排）、`dwgdiff`（`indent=2`）；寫法各異且量少 | 不收 |

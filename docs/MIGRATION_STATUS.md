@@ -1,6 +1,6 @@
 # 遷移狀態
 
-最後更新：2026-12-11（Task S3）
+最後更新：2026-12-11（Task S4）
 
 ## 進度
 
@@ -10,7 +10,7 @@
 | S1 | 套件骨架、型別檢查 | 完成 |
 | S2 | hashing、logs、config；切換 scada-rack-dynamo | 完成 |
 | S3 | paths；切換 dwg_batch_tool 非 GUI 路徑 | 完成 |
-| S4 | exporters | 未開始 |
+| S4 | exporters | 完成（HTML 樣板不統一，D-12） |
 | S5 | validators | 未開始 |
 | S6 | geometry；切換 MEP_tray | 未開始 |
 | S7 | 統一 CLI | 未開始 |
@@ -30,6 +30,12 @@
 | dwg_batch_tool | `pipeline.run_multiformat` 輸入／輸出關係檢查 | `engkit.paths.ensure_output_outside_inputs` | 已切換 |
 | dwg_batch_tool | `pipeline.run_multiformat` 輸出樹排除 | `engkit.paths.is_within` | 已切換 |
 | dwg_batch_tool | `fontfix.check_folders`（規則方向相反，P-4） | — | 不切換 |
+| dwg_batch_tool | `analyze_dxf.write_csv` | `engkit.exporters.write_csv`（compat 別名） | 已切換 |
+| dwg_batch_tool | `find_scada._write` | `engkit.exporters.write_csv`（compat，以 `_write` 匯入） | 已切換 |
+| dwg_batch_tool | `layerstd.write_csv(path, fields, rows)` | 薄包裝呼叫 `engkit.exporters.write_csv(..., make_parents=True)` | 已切換 |
+| dwg_batch_tool | `engineering_data.Store._csv` | 薄包裝呼叫 `engkit.exporters.write_csv(..., make_parents=True)` | 已切換 |
+| dwg_batch_tool | `dwgdiff`、批次逐筆附加 CSV、`pipeline._publish`、JSON 寫出 | — | 不切換（E-2、E-4、E-7） |
+| scada-rack-dynamo | `report_racks.replace_atomically` | `engkit.exporters.replace_atomically` | 已切換 |
 | dwg_batch_tool | `convert_single.sha256` | `engkit.hashing.sha256_file` | API 已有，未切換（待排） |
 | dwg_batch_tool | `convert_single.copy_hashed` | `engkit.hashing.copy_hashed` | API 已有，未切換（待排） |
 | dwg_batch_tool | `pipeline` 的 file_id／parsed_at | `engkit.hashing.sha256_text`／`utc_timestamp` | API 已有，未切換 |
@@ -43,23 +49,24 @@
 
 ## 語意差異決策
 
-見 [SEMANTIC_DIFFS.md](SEMANTIC_DIFFS.md)：S2 共 H-1～H-6、L-1～L-6、C-1～C-7；S3 共 P-1～P-8。
+見 [SEMANTIC_DIFFS.md](SEMANTIC_DIFFS.md)：S2 共 H-1～H-6、L-1～L-6、C-1～C-7；S3 共 P-1～P-8；S4 共 E-1～E-7。
 
 ## 遺留項
 
 - scada 預設 CSV 路徑（以腳本資料夾為準）與 MEP 輸出沙箱：S3 只記錄（P-8），不切換。
 - dwg 的 hashing／logs／config 切換尚未排入計畫的任何 Task，需決定排在哪一步。
 - errors.log 四欄位只在 dwg pipeline 使用（L-2）；是否統一其他呼叫點屬行為修正，待確認。
-- JSON 物件雜湊不收進 engkit（H-5）。
+- JSON 物件雜湊不收進 engkit（H-5）；JSON 寫出不收（E-7）。
+- HTML 樣板不統一（D-12）；revit-crosscheck CSV 在 S8 評估（E-3）。
 - scada `DynamoSyncTest` 既有失敗（`.dyn` 內嵌程式未同步），不在 engkit 範圍。
 
 ## 測試基線
 
 | 套件 | 結果 |
 |---|---|
-| `pytest tests\engkit tests\parity` | 74 passed（engkit 57、parity 17） |
+| `pytest tests\engkit tests\parity` | 86 passed（engkit 66、parity 20） |
 | scada-rack-dynamo unittest | 85 ran，84 passed，1 failed（既有 DynamoSyncTest） |
 | dwg_batch_tool pytest（`tools/`） | 切換前後皆 521 passed、26 skipped（skip 皆為 accoreconsole 未設定）；engkit `.venv` 與原 venv（未安裝 engkit，經 bootstrap）結果相同 |
 | MEP_tray pytest | 821 passed、1 skipped（`tools/` 快照） |
 | revit-crosscheck pytest | 34 passed |
-| `mypy --strict` | 零錯誤（6 個檔） |
+| `mypy --strict` | 零錯誤（7 個檔） |

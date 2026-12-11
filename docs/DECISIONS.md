@@ -49,3 +49,11 @@
 ## D-10 parity 測試的執行環境（已定，S3）
 - engkit `.venv` 安裝 `.[dev,scada,dwg,pdf,ifc]`，與 dwg_batch_tool 原環境的套件一致，`pytest tools\dwg_batch_tool\tests` 可直接在 engkit `.venv` 跑。
 - `tools/dwg_batch_tool` 沒有 `config.json`（不進版控），accoreconsole 測試因此 skip（26 個），這是預期的「無 AutoCAD 環境」基線。
+
+## D-11 缺 openpyxl 時的訊息照原行為（已定，2026-12-11 使用者確認）
+- scada `report_racks.py` 照舊印「保留舊檔：未安裝 openpyxl（不會自動安裝）」，不改成 `SKIPPED_DEPENDENCY`；dwg 照舊記 `SKIPPED_DEPENDENCY`。
+- CLAUDE.md 第 3 節 exporters 的描述已改成符合現況。
+
+## D-12 S4 不做 HTML 樣板統一（已定，S4）
+- 四個工具的 HTML 版型、CSS 與組字方式都不同，共用部分只有 `html.escape`；統一樣板會改變輸出，違反行為保持。
+- 計畫 S4 步驟 2 的「HTML 樣板參數化（儀表板、layer_check 兩種版型）」改為只記錄（SEMANTIC_DIFFS E-5）；若日後要統一，屬行為修正，需獨立 Task。
