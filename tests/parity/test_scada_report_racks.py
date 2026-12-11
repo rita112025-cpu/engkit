@@ -31,7 +31,11 @@ CASES = [
     ("sow_v6_no_openpyxl", "SCADA_Racks_SoW_V6.csv", [], True),
     ("empty_rows", "empty_rows.csv", [], False),
     ("room_cache", "room_cache.csv", [], False),
+    ("locked_xlsx", "SCADA_Racks_SoW_V6.csv", [], False),
 ]
+LOCKED_OLD = b"OLD WORKBOOK"
+# Windows 的錯誤訊息隨系統語系不同，只保留例外型別
+OS_MESSAGE = re.compile(r"(保留舊檔：[A-Za-z]+Error): .*$")
 
 
 def _xlsx_snapshot(path: Path) -> dict[str, Any]:
@@ -70,12 +74,24 @@ def test_report_racks_matches_golden(name: str, input_name: str, extra: list[str
         (fake / "__init__.py").write_text("raise ImportError('openpyxl 已被測試遮蔽')\n", encoding="utf-8")
         env["PYTHONPATH"] = str(fake.parent)
 
-    result = run_script(script, [str(csv_path), "--out", str(out), *extra], cwd=work, extra_env=env)
+    locked = None
+    if name == "locked_xlsx":
+        # 舊檔被開啟（例如 Excel 正在用）：os.replace 失敗，舊檔必須原封不動
+        out.mkdir()
+        (out / XLSX).write_bytes(LOCKED_OLD)
+        locked = open(out / XLSX, "rb")  # noqa: SIM115  測試期間刻意保持開啟
+    try:
+        result = run_script(script, [str(csv_path), "--out", str(out), *extra], cwd=work, extra_env=env)
+    finally:
+        if locked is not None:
+            locked.close()
 
     files: dict[str, Any] = {}
     if out.is_dir():
         for p in sorted(out.iterdir()):
-            if p.name == XLSX:
+            if p.name == XLSX and p.read_bytes() == LOCKED_OLD:
+                files[p.name] = "<old file kept>"
+            elif p.name == XLSX:
                 files[p.name] = _xlsx_snapshot(p)
             elif p.name == HTML:
                 files[p.name] = GENERATED.sub("<GENERATED>", p.read_text(encoding="utf-8")).replace("><", ">\n<").splitlines()
@@ -84,7 +100,7 @@ def test_report_racks_matches_golden(name: str, input_name: str, extra: list[str
     tmp = {str(tmp_path): "<TMP>", str(tmp_path).replace("\\", "\\\\"): "<TMP>"}
     golden(TOOL, "report_racks_" + name, {
         "exit_code": result.exit_code,
-        "stdout": normalize(result.stdout, tmp),
+        "stdout": [OS_MESSAGE.sub(r"\1: <os message>", line) for line in normalize(result.stdout, tmp)],
         "stderr": normalize(result.stderr, tmp),
         "files": files,
     })

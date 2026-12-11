@@ -1,0 +1,147 @@
+{
+  "files": {
+    "csv/attribs.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "file,layer,block_name,tag,text,x,y,z,handle,parent_handle"
+      ]
+    },
+    "csv/block_summary.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "file,block_name,layer,count,first_x,first_y,first_z,scada_related,scada_related_by"
+      ]
+    },
+    "csv/blocks.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "file,layer,block_name,x,y,z,rotation,xscale,yscale,zscale,handle,context"
+      ]
+    },
+    "csv/dimensions.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "file,layer,dimtype,measurement,text_override,handle"
+      ]
+    },
+    "csv/file_index.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "source_file,dxf_file,dxf_version,entity_count,layer_count,block_count,text_count,status"
+      ]
+    },
+    "csv/layers.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "file,layer,color,linetype,entity_count"
+      ]
+    },
+    "csv/object_hits.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "file,source_type,handle,layer,block,text,x,y,z,matched_keywords,match_count,confidence,hit_source"
+      ]
+    },
+    "csv/scada_excluded.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "file,keyword,source_type,layer,block,text,x,y,z,handle,confidence,hit_source"
+      ]
+    },
+    "csv/scada_hits.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "file,keyword,source_type,layer,block,text,x,y,z,handle,confidence,hit_source"
+      ]
+    },
+    "csv/texts.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "file,layer,entity_type,text,x,y,z,rotation,handle,context,text_quality"
+      ]
+    },
+    "layer/layer_check_details.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "file,layer,rule,severity,expected,actual"
+      ]
+    },
+    "layer/layer_check_report.html": {
+      "bom": false,
+      "crlf": true,
+      "lines": [
+        "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\">",
+        "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
+        "<title>圖層標準檢查報告</title><style>",
+        "body{font-family:\"Segoe UI\",\"Microsoft JhengHei\",sans-serif;margin:24px;color:#1f2328;background:#fff}",
+        "h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}",
+        ".meta{color:#57606a;font-size:13px}",
+        ".cards{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}",
+        ".card{border:1px solid #d0d7de;border-radius:6px;padding:10px 14px;min-width:120px}",
+        ".card b{display:block;font-size:22px}",
+        "table{border-collapse:collapse;width:100%;font-size:13px;margin-bottom:12px}",
+        "th,td{border:1px solid #d0d7de;padding:4px 8px;text-align:left;vertical-align:top}",
+        "th{background:#f6f8fa}",
+        ".error{color:#a40e26;font-weight:600}.warning{color:#7d4e00}",
+        ".ok{color:#1a7f37}.failed{color:#a40e26}",
+        ".bar{background:#eaeef2;border-radius:3px;height:8px;width:120px;display:inline-block;vertical-align:middle}",
+        ".bar i{display:block;height:8px;border-radius:3px;background:#2da44e}",
+        "</style></head><body>",
+        "<h1>圖層標準檢查報告</h1>",
+        "<div class=\"meta\">產生時間：<GENERATED>　標準檔：layer_standard.csv</div>",
+        "<div class=\"cards\">",
+        "<div class=\"card\"><b>0</b>檔案</div>",
+        "<div class=\"card\"><b>0</b>無法檢查</div>",
+        "<div class=\"card\"><b class=\"error\">0</b>錯誤</div>",
+        "<div class=\"card\"><b class=\"warning\">0</b>警告</div>",
+        "<div class=\"card\"><b>—</b>平均合規率</div>",
+        "</div><h2>各檔摘要</h2><table><tr><th>檔案</th><th>狀態</th><th>圖層</th><th>錯誤</th><th>警告</th><th>合規率</th><th>說明</th></tr>",
+        "</table>",
+        "<h2>違規明細</h2>",
+        "<p class=\"ok\">沒有違規。</p>",
+        "</body></html>"
+      ]
+    },
+    "layer/layer_check_summary.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "file,status,layers,entities,errors,warnings,violations,compliant_layers,compliance_rate,error"
+      ]
+    }
+  },
+  "result": {
+    "analyze": {
+      "failed": 0,
+      "failed_files": [],
+      "ok": 0,
+      "stopped": false,
+      "suspect": 0,
+      "total": 0
+    },
+    "find_scada": {
+      "excluded": 0,
+      "failed": 0,
+      "failed_files": [],
+      "hits": 0,
+      "objects": 0,
+      "stopped": false
+    },
+    "layerstd": {
+      "details": "layer_check_details.csv",
+      "html": "layer_check_report.html",
+      "summary": "layer_check_summary.csv"
+    }
+  }
+}

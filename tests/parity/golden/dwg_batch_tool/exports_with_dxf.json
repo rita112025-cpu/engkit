@@ -1,0 +1,268 @@
+{
+  "files": {
+    "csv/attribs.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "file,layer,block_name,tag,text,x,y,z,handle,parent_handle"
+      ]
+    },
+    "csv/block_summary.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "file,block_name,layer,count,first_x,first_y,first_z,scada_related,scada_related_by",
+        "drawing.dxf,RTU-01,SCADA-EQPT,1,1.0,2.0,0.0,true,block_name|layer"
+      ]
+    },
+    "csv/blocks.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "file,layer,block_name,x,y,z,rotation,xscale,yscale,zscale,handle,context",
+        "drawing.dxf,SCADA-EQPT,RTU-01,1.0,2.0,0.0,0,1,1,1,34,"
+      ]
+    },
+    "csv/dimensions.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "file,layer,dimtype,measurement,text_override,handle"
+      ]
+    },
+    "csv/file_index.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "source_file,dxf_file,dxf_version,entity_count,layer_count,block_count,text_count,status",
+        "<TMP>\\work\\in\\drawing.dwg,<TMP>\\work\\out\\dxf\\drawing.dxf,AC1032,4,3,1,2,OK"
+      ]
+    },
+    "csv/layers.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "file,layer,color,linetype,entity_count",
+        "drawing.dxf,0,7,Continuous,2",
+        "drawing.dxf,Defpoints,7,Continuous,0",
+        "drawing.dxf,SCADA-EQPT,1,Continuous,2"
+      ]
+    },
+    "csv/object_hits.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "file,source_type,handle,layer,block,text,x,y,z,matched_keywords,match_count,confidence,hit_source",
+        "drawing.dxf,LAYER_NAME,2F,SCADA-EQPT,,SCADA-EQPT,,,,SCADA,1,normal,LAYER_NAME",
+        "drawing.dxf,BLOCK_NAME,34,SCADA-EQPT,RTU-01,RTU-01,1.0,2.0,0.0,RTU,1,normal,BLOCK_NAME",
+        "drawing.dxf,TEXT,36,SCADA-EQPT,,SCADA RTU PANEL,0.0,0.0,0.0,SCADA|RTU|RTU PANEL,3,high_confidence,TEXT"
+      ]
+    },
+    "csv/scada_excluded.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "file,keyword,source_type,layer,block,text,x,y,z,handle,confidence,hit_source",
+        "drawing.dxf,PANEL,TEXT,0,,Curtain Wall Panel,0.0,0.0,0.0,37,excluded_noise,TEXT"
+      ]
+    },
+    "csv/scada_hits.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "file,keyword,source_type,layer,block,text,x,y,z,handle,confidence,hit_source",
+        "drawing.dxf,SCADA,LAYER_NAME,SCADA-EQPT,,SCADA-EQPT,,,,2F,normal,LAYER_NAME",
+        "drawing.dxf,RTU,BLOCK_NAME,SCADA-EQPT,RTU-01,RTU-01,1.0,2.0,0.0,34,normal,BLOCK_NAME",
+        "drawing.dxf,SCADA,TEXT,SCADA-EQPT,,SCADA RTU PANEL,0.0,0.0,0.0,36,normal,TEXT",
+        "drawing.dxf,RTU,TEXT,SCADA-EQPT,,SCADA RTU PANEL,0.0,0.0,0.0,36,normal,TEXT",
+        "drawing.dxf,RTU PANEL,TEXT,SCADA-EQPT,,SCADA RTU PANEL,0.0,0.0,0.0,36,high_confidence,TEXT"
+      ]
+    },
+    "csv/texts.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "file,layer,entity_type,text,x,y,z,rotation,handle,context,text_quality",
+        "drawing.dxf,SCADA-EQPT,TEXT,SCADA RTU PANEL,0.0,0.0,0.0,0,36,,OK",
+        "drawing.dxf,0,TEXT,Curtain Wall Panel,0.0,0.0,0.0,0,37,,OK"
+      ]
+    },
+    "json/drawing.json": {
+      "bom": false,
+      "crlf": true,
+      "lines": [
+        "{",
+        " \"file\": \"drawing.dxf\",",
+        " \"index\": {",
+        "  \"dxf_version\": \"AC1032\",",
+        "  \"entity_count\": 4,",
+        "  \"layer_count\": 3,",
+        "  \"block_count\": 1,",
+        "  \"text_count\": 2",
+        " },",
+        " \"entity_types\": {",
+        "  \"INSERT\": 1,",
+        "  \"TEXT\": 2,",
+        "  \"CIRCLE\": 1",
+        " },",
+        " \"layers\": [",
+        "  {",
+        "   \"file\": \"drawing.dxf\",",
+        "   \"layer\": \"0\",",
+        "   \"color\": 7,",
+        "   \"linetype\": \"Continuous\",",
+        "   \"entity_count\": 2",
+        "  },",
+        "  {",
+        "   \"file\": \"drawing.dxf\",",
+        "   \"layer\": \"Defpoints\",",
+        "   \"color\": 7,",
+        "   \"linetype\": \"Continuous\",",
+        "   \"entity_count\": 0",
+        "  },",
+        "  {",
+        "   \"file\": \"drawing.dxf\",",
+        "   \"layer\": \"SCADA-EQPT\",",
+        "   \"color\": 1,",
+        "   \"linetype\": \"Continuous\",",
+        "   \"entity_count\": 2",
+        "  }",
+        " ],",
+        " \"texts\": [",
+        "  {",
+        "   \"file\": \"drawing.dxf\",",
+        "   \"layer\": \"SCADA-EQPT\",",
+        "   \"entity_type\": \"TEXT\",",
+        "   \"text\": \"SCADA RTU PANEL\",",
+        "   \"x\": 0.0,",
+        "   \"y\": 0.0,",
+        "   \"z\": 0.0,",
+        "   \"rotation\": 0,",
+        "   \"handle\": \"36\",",
+        "   \"context\": \"\",",
+        "   \"text_quality\": \"OK\"",
+        "  },",
+        "  {",
+        "   \"file\": \"drawing.dxf\",",
+        "   \"layer\": \"0\",",
+        "   \"entity_type\": \"TEXT\",",
+        "   \"text\": \"Curtain Wall Panel\",",
+        "   \"x\": 0.0,",
+        "   \"y\": 0.0,",
+        "   \"z\": 0.0,",
+        "   \"rotation\": 0,",
+        "   \"handle\": \"37\",",
+        "   \"context\": \"\",",
+        "   \"text_quality\": \"OK\"",
+        "  }",
+        " ],",
+        " \"blocks\": [",
+        "  {",
+        "   \"file\": \"drawing.dxf\",",
+        "   \"layer\": \"SCADA-EQPT\",",
+        "   \"block_name\": \"RTU-01\",",
+        "   \"x\": 1.0,",
+        "   \"y\": 2.0,",
+        "   \"z\": 0.0,",
+        "   \"rotation\": 0,",
+        "   \"xscale\": 1,",
+        "   \"yscale\": 1,",
+        "   \"zscale\": 1,",
+        "   \"handle\": \"34\",",
+        "   \"context\": \"\"",
+        "  }",
+        " ],",
+        " \"attribs\": [],",
+        " \"dimensions\": []",
+        "}"
+      ]
+    },
+    "layer/layer_check_details.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "file,layer,rule,severity,expected,actual",
+        "<TMP>\\work\\out\\dxf\\drawing.dxf,0,ENTITIES_ON_LAYER_0,error,0,1",
+        "<TMP>\\work\\out\\dxf\\drawing.dxf,SCADA-EQPT,NAME_NONSTANDARD,warning,符合標準檔任一規則,SCADA-EQPT",
+        "<TMP>\\work\\out\\dxf\\drawing.dxf,A-WALL*,MISSING_REQUIRED_LAYER,error,存在,缺少"
+      ]
+    },
+    "layer/layer_check_report.html": {
+      "bom": false,
+      "crlf": true,
+      "lines": [
+        "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\">",
+        "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
+        "<title>圖層標準檢查報告</title><style>",
+        "body{font-family:\"Segoe UI\",\"Microsoft JhengHei\",sans-serif;margin:24px;color:#1f2328;background:#fff}",
+        "h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}",
+        ".meta{color:#57606a;font-size:13px}",
+        ".cards{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}",
+        ".card{border:1px solid #d0d7de;border-radius:6px;padding:10px 14px;min-width:120px}",
+        ".card b{display:block;font-size:22px}",
+        "table{border-collapse:collapse;width:100%;font-size:13px;margin-bottom:12px}",
+        "th,td{border:1px solid #d0d7de;padding:4px 8px;text-align:left;vertical-align:top}",
+        "th{background:#f6f8fa}",
+        ".error{color:#a40e26;font-weight:600}.warning{color:#7d4e00}",
+        ".ok{color:#1a7f37}.failed{color:#a40e26}",
+        ".bar{background:#eaeef2;border-radius:3px;height:8px;width:120px;display:inline-block;vertical-align:middle}",
+        ".bar i{display:block;height:8px;border-radius:3px;background:#2da44e}",
+        "</style></head><body>",
+        "<h1>圖層標準檢查報告</h1>",
+        "<div class=\"meta\">產生時間：<GENERATED>　標準檔：layer_standard.csv</div>",
+        "<div class=\"cards\">",
+        "<div class=\"card\"><b>1</b>檔案</div>",
+        "<div class=\"card\"><b>0</b>無法檢查</div>",
+        "<div class=\"card\"><b class=\"error\">2</b>錯誤</div>",
+        "<div class=\"card\"><b class=\"warning\">1</b>警告</div>",
+        "<div class=\"card\"><b>50.0%</b>平均合規率</div>",
+        "</div><h2>各檔摘要</h2><table><tr><th>檔案</th><th>狀態</th><th>圖層</th><th>錯誤</th><th>警告</th><th>合規率</th><th>說明</th></tr>",
+        "<tr><td>drawing.dxf</td><td><span class=\"ok\">已檢查</span></td><td>3</td><td>2</td><td>1</td><td><span class=\"bar\"><i style=\"width:50%\"></i></span> 50.0%</td><td></td></tr>",
+        "</table>",
+        "<h2>違規類型統計</h2><table><tr><th>規則</th><th>說明</th><th>數量</th></tr>",
+        "<tr><td>ENTITIES_ON_LAYER_0</td><td>圖層 0 上有圖元</td><td>1</td></tr>",
+        "<tr><td>MISSING_REQUIRED_LAYER</td><td>缺少必要圖層</td><td>1</td></tr>",
+        "<tr><td>NAME_NONSTANDARD</td><td>圖層名稱不符標準</td><td>1</td></tr>",
+        "</table>",
+        "<h2>違規明細</h2>",
+        "<h3>drawing.dxf</h3><table><tr><th>圖層</th><th>規則</th><th>嚴重度</th><th>標準</th><th>實際</th></tr>",
+        "<tr><td>0</td><td>ENTITIES_ON_LAYER_0</td><td class=\"error\">錯誤</td><td>0</td><td>1</td></tr>",
+        "<tr><td>SCADA-EQPT</td><td>NAME_NONSTANDARD</td><td class=\"warning\">警告</td><td>符合標準檔任一規則</td><td>SCADA-EQPT</td></tr>",
+        "<tr><td>A-WALL*</td><td>MISSING_REQUIRED_LAYER</td><td class=\"error\">錯誤</td><td>存在</td><td>缺少</td></tr>",
+        "</table>",
+        "</body></html>"
+      ]
+    },
+    "layer/layer_check_summary.csv": {
+      "bom": true,
+      "crlf": true,
+      "lines": [
+        "file,status,layers,entities,errors,warnings,violations,compliant_layers,compliance_rate,error",
+        "<TMP>\\work\\out\\dxf\\drawing.dxf,OK,3,4,2,1,3,2,50.0,"
+      ]
+    }
+  },
+  "result": {
+    "analyze": {
+      "failed": 0,
+      "failed_files": [],
+      "ok": 1,
+      "stopped": false,
+      "suspect": 0,
+      "total": 1
+    },
+    "find_scada": {
+      "excluded": 1,
+      "failed": 0,
+      "failed_files": [],
+      "hits": 5,
+      "objects": 3,
+      "stopped": false
+    },
+    "layerstd": {
+      "details": "layer_check_details.csv",
+      "html": "layer_check_report.html",
+      "summary": "layer_check_summary.csv"
+    }
+  }
+}
