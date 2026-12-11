@@ -19,6 +19,7 @@ import sys
 
 import engkit_bootstrap  # noqa: F401  (engkit on sys.path during migration)
 import validate_racks as v
+from engkit.exporters import replace_atomically
 from engkit.logs import safe_console_output
 
 OUTPUT_DIR = "報表"
@@ -86,17 +87,6 @@ class Report:
 
 
 # ---------- output files ----------
-
-def replace_atomically(path, write):
-    """write(tmp) next to path, then swap it in; on failure the old file stays and tmp is removed."""
-    tmp = os.path.join(os.path.dirname(path), "." + os.path.basename(path) + ".tmp")
-    try:
-        write(tmp)
-        os.replace(tmp, path)
-    finally:
-        if os.path.exists(tmp):
-            os.remove(tmp)
-
 
 def _display_width(value):
     return sum(2 if ord(ch) > 0x2E7F else 1 for ch in str(value))
