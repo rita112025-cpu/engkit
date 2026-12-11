@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+from engkit.exporters import write_csv
 from engkit.paths import is_ansi_representable as _ansi_ok
 from engkit.paths import is_script_safe as _script_safe
 from engkit.paths import safe_tmpdir
@@ -18,4 +19,6 @@ __all__ = [
     "safe_tmpdir",
     # dwg_batch_tool scripts/convert_batch.py
     "_ansi_ok",
+    # dwg_batch_tool scripts/analyze_dxf.py（find_scada 以 _write 名稱匯入）
+    "write_csv",
 ]
