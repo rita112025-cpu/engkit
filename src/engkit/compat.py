@@ -11,6 +11,7 @@ from engkit.paths import is_ansi_representable as _ansi_ok
 from engkit.paths import is_script_safe as _script_safe
 from engkit.paths import safe_tmpdir
 from engkit.paths import short_path as _short_path
+from engkit.validators import parse_finite as _finite
 
 __all__ = [
     # dwg_batch_tool scripts/convert_single.py
@@ -21,4 +22,6 @@ __all__ = [
     "_ansi_ok",
     # dwg_batch_tool scripts/analyze_dxf.py（find_scada 以 _write 名稱匯入）
     "write_csv",
+    # scada-rack-dynamo validate_racks.py（report_racks 以 v._finite 使用）
+    "_finite",
 ]
