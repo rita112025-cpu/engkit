@@ -1,0 +1,7 @@
+{
+  "exit_code": 1,
+  "stderr": [],
+  "stdout": [
+    "[錯誤] 無法讀取 <TMP>\\不存在.csv: [Errno 2] No such file or directory: '<TMP>\\\\不存在.csv'"
+  ]
+}
