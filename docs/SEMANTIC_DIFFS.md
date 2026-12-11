@@ -61,3 +61,14 @@
 | E-5 | HTML 報表 | scada 儀表板（`_table` 輔助、CSS 變數、深色模式）、dwg `layerstd.render_html`（卡片＋多表）、revit-cc `write_html`（f-string 整頁）、MEP `report.py` 各自獨立，共用部分只有 `html.escape` | **不統一樣板**：合併會改變輸出位元組，違反行為保持。計畫 S4「HTML 樣板參數化」不執行，記錄為決策 |
 | E-6 | 缺 openpyxl | scada：印「`<檔名>: 保留舊檔：未安裝 openpyxl（不會自動安裝）`」、該檔計失敗、另一檔照常更新、exit 1；dwg：記 `SKIPPED_DEPENDENCY` | 照原行為（D-11）；engkit 不產生依賴訊息，`replace_atomically` 把 ImportError 原樣拋給呼叫端 |
 | E-7 | JSON 寫出 | dwg `analyze_dxf`（`ensure_ascii=False`、含 `default`）、`pipeline`（無縮排）、`dwgdiff`（`indent=2`）；寫法各異且量少 | 不收 |
+
+## S5：validators
+
+| # | 項目 | 現況 | engkit 決策 |
+|---|---|---|---|
+| V-1 | 等級分類 | scada `validate_racks`：`錯誤`（缺欄、空編號、重複編號、非有限數字、尺寸非正、淨距為負、結構錯誤、同群組模型不一致、有模型缺關鍵字）→ exit 1；`警告`（備註含「待確認」、找不到模型且無快取、關鍵字未命中）不影響 exit | `validators.ERROR`／`WARNING`、`Issue`、`count_levels`、`exit_code` 照搬；各檢查規則與訊息留在工具內 |
+| V-2 | 重複編號 | scada 以 `strip().casefold()` 比對（與 Revit 端 `build_families` 一致），空編號不列入 | `validators.duplicate_key`；revit-crosscheck 的 `normalize_key`（可忽略連字號）語意不同，不合併 |
+| V-3 | 有限數字 | scada `_finite` = `float()` + `isfinite`：接受前後空白、`6e2`、`+45`、`1_000`、全形 `６００`；拒絕 `inf`、`nan`、`1e999`、中文數字 | `validators.parse_finite` 照搬，含底線與全形的接受行為（golden `numbers` 鎖定） |
+| V-4 | dwg `layerstd` 嚴重度 | 英文 `error`／`warning`，只寫進報表，**不影響 exit code** | 不切換；`count_levels`／`exit_code` 以 `error_level` 參數支援其他詞彙，但 dwg 呼叫點沒有 exit 語意可對應 |
+| V-5 | dwg 狀態詞彙 | `cross_reference.RESULTS`（八類）、`COMPLIANCE_STATUSES`（四態）、`analyze_excel.compare` 的 `MATCH_UNCERTAIN`／`ADDED`／`REMOVED`／`*_CHANGED`／`UNCHANGED`，皆為證據分類而非驗證錯誤 | 不併入 engkit、不改寫字串（CLAUDE.md 紅線 3） |
+| V-6 | 其他工具 | revit-crosscheck：任何差異 exit 1、輸入錯誤 exit 2；MEP_tray `Finding.status` 為 `CLASH`／`FAIL`／`UNVERIFIED`／`PASS`（含中文標籤） | 只盤點；MEP 在 S6、revit-crosscheck 在 S8 再評估 |

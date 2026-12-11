@@ -57,3 +57,7 @@
 ## D-12 S4 不做 HTML 樣板統一（已定，S4）
 - 四個工具的 HTML 版型、CSS 與組字方式都不同，共用部分只有 `html.escape`；統一樣板會改變輸出，違反行為保持。
 - 計畫 S4 步驟 2 的「HTML 樣板參數化（儀表板、layer_check 兩種版型）」改為只記錄（SEMANTIC_DIFFS E-5）；若日後要統一，屬行為修正，需獨立 Task。
+
+## D-13 S5 只切換 scada，dwg 資料檢查不切換（已定，S5）
+- 計畫 S5 要求切換「dwg 的 BOQ／CAD 資料檢查呼叫點」；盤點後 dwg 沒有「錯誤 exit 1／警告不影響 exit」的驗證器：`layerstd` 嚴重度不影響 exit，`cross_reference`、`analyze_excel` 的狀態值是證據分類。硬套 engkit 會改寫語意或固定詞彙，故不切換（SEMANTIC_DIFFS V-4、V-5）。
+- dwg 固定詞彙在 engkit 中沒有任何同義值；engkit 測試只斷言 scada 詞彙逐字保留。

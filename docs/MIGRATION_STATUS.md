@@ -1,6 +1,6 @@
 # 遷移狀態
 
-最後更新：2026-12-11（Task S4）
+最後更新：2026-12-11（Task S5）
 
 ## 進度
 
@@ -11,7 +11,7 @@
 | S2 | hashing、logs、config；切換 scada-rack-dynamo | 完成 |
 | S3 | paths；切換 dwg_batch_tool 非 GUI 路徑 | 完成 |
 | S4 | exporters | 完成（HTML 樣板不統一，D-12） |
-| S5 | validators | 未開始 |
+| S5 | validators | 完成（只切換 scada；dwg 無對應檢查，D-13） |
 | S6 | geometry；切換 MEP_tray | 未開始 |
 | S7 | 統一 CLI | 未開始 |
 | S8 | revit-crosscheck 接入、終驗 | 未開始 |
@@ -35,6 +35,11 @@
 | dwg_batch_tool | `layerstd.write_csv(path, fields, rows)` | 薄包裝呼叫 `engkit.exporters.write_csv(..., make_parents=True)` | 已切換 |
 | dwg_batch_tool | `engineering_data.Store._csv` | 薄包裝呼叫 `engkit.exporters.write_csv(..., make_parents=True)` | 已切換 |
 | dwg_batch_tool | `dwgdiff`、批次逐筆附加 CSV、`pipeline._publish`、JSON 寫出 | — | 不切換（E-2、E-4、E-7） |
+| scada-rack-dynamo | `validate_racks.Issue`、`ERROR`、`WARNING` | `engkit.validators`（同名匯入） | 已切換 |
+| scada-rack-dynamo | `validate_racks._finite` | `engkit.validators.parse_finite`（compat 別名 `_finite`） | 已切換 |
+| scada-rack-dynamo | 編號重複鍵 `.casefold()`、`main` 計數與 exit code | `duplicate_key`、`count_levels`、`exit_code` | 已切換 |
+| dwg_batch_tool | `layerstd` 嚴重度、`cross_reference`／`analyze_excel` 狀態值 | — | 不切換（V-4、V-5，D-13） |
+| revit-crosscheck、MEP_tray | 差異種類、`Finding.status` | — | 只盤點（V-6；S6、S8 再評估） |
 | scada-rack-dynamo | `report_racks.replace_atomically` | `engkit.exporters.replace_atomically` | 已切換 |
 | dwg_batch_tool | `convert_single.sha256` | `engkit.hashing.sha256_file` | API 已有，未切換（待排） |
 | dwg_batch_tool | `convert_single.copy_hashed` | `engkit.hashing.copy_hashed` | API 已有，未切換（待排） |
@@ -49,7 +54,7 @@
 
 ## 語意差異決策
 
-見 [SEMANTIC_DIFFS.md](SEMANTIC_DIFFS.md)：S2 共 H-1～H-6、L-1～L-6、C-1～C-7；S3 共 P-1～P-8；S4 共 E-1～E-7。
+見 [SEMANTIC_DIFFS.md](SEMANTIC_DIFFS.md)：S2 共 H-1～H-6、L-1～L-6、C-1～C-7；S3 共 P-1～P-8；S4 共 E-1～E-7；S5 共 V-1～V-6。
 
 ## 遺留項
 
@@ -58,15 +63,17 @@
 - errors.log 四欄位只在 dwg pipeline 使用（L-2）；是否統一其他呼叫點屬行為修正，待確認。
 - JSON 物件雜湊不收進 engkit（H-5）；JSON 寫出不收（E-7）。
 - HTML 樣板不統一（D-12）；revit-crosscheck CSV 在 S8 評估（E-3）。
+- `float()` 接受底線與全形數字（V-3），照原行為保留；若要收緊屬行為修正。
+- revit-crosscheck 輸入錯誤 exit 2，與 engkit CLI 的 3（環境缺失）不同，S7／S8 決定對應方式（V-6）。
 - scada `DynamoSyncTest` 既有失敗（`.dyn` 內嵌程式未同步），不在 engkit 範圍。
 
 ## 測試基線
 
 | 套件 | 結果 |
 |---|---|
-| `pytest tests\engkit tests\parity` | 86 passed（engkit 66、parity 20） |
+| `pytest tests\engkit tests\parity` | 111 passed（engkit 89、parity 22） |
 | scada-rack-dynamo unittest | 85 ran，84 passed，1 failed（既有 DynamoSyncTest） |
 | dwg_batch_tool pytest（`tools/`） | 切換前後皆 521 passed、26 skipped（skip 皆為 accoreconsole 未設定）；engkit `.venv` 與原 venv（未安裝 engkit，經 bootstrap）結果相同 |
 | MEP_tray pytest | 821 passed、1 skipped（`tools/` 快照） |
 | revit-crosscheck pytest | 34 passed |
-| `mypy --strict` | 零錯誤（7 個檔） |
+| `mypy --strict` | 零錯誤（8 個檔） |
