@@ -36,3 +36,16 @@
 | C-5 | 缺必要環境 → exit 3 | dwg `env_check.main`：accoreconsole／ezdxf／pip 任一缺 → 寫 errors.log `env_check FAIL`、exit 3；`--this-run` 無紀錄 → exit 3 | `config.EXIT_ENV_MISSING = 3` 常數；env_check 本身屬 S7（CLI） |
 | C-6 | scada 設定 | 無設定檔；CSV 路徑由 argv 給，預設工具資料夾內 `SCADA_Racks_SoW_V6.csv` | **S2 無可切換對象**。預設路徑的組法屬 paths，移到 S3 |
 | C-7 | MEP_tray 設定 | `rules.json` 經 `rules.validate_rules`；輸出根目錄由 `MEP_OUTPUT_ROOT` 環境變數覆寫 | 不切換（規則檔是領域 schema，不是工具設定） |
+
+## S3：paths
+
+| # | 項目 | 現況 | engkit 決策 |
+|---|---|---|---|
+| P-1 | 暫存資料夾優先序 | dwg `safe_tmpdir`：候選 `logs\tmp`、`%TEMP%\dwg_batch_tool\<token>`、`%PUBLIC%\dwg_batch_tool\<token>`（無 PUBLIC 時 `C:\Users\Public`）；**每個候選**建立後先試原路徑、再試其 8.3 短路徑；需 ASCII、無空白、可寫。token＝`logs` 解析後路徑的 SHA-256 前 16 碼。CLAUDE.md 把 8.3 寫成獨立的第二順位，與實作不符 | `paths.safe_tmpdir` 照實作；`temp_root`／`public_root` 參數只為測試注入，預設與原行為相同。CLAUDE.md 描述待更正 |
+| P-2 | 8.3 短路徑 | `GetShortPathNameW`，失敗（不存在、非 Windows、停用 8.3）回原字串 | `paths.short_path` 照搬 |
+| P-3 | ANSI 可表示性 | dwg `convert_batch._ansi_ok`：`mbcs` 往返相同且不含 `"`；例外一律 False | `paths.is_ansi_representable` 照搬；不可表示時「複製成 ASCII 名稱唯讀副本」的動作留在 convert_batch |
+| P-4 | 輸出與輸入的關係 | dwg `pipeline`：輸入等於輸出或在輸出內 → `ValueError`（英文訊息）；輸出在輸入內 → 允許並排除輸出樹。dwg `fontfix.check_folders`：輸出等於輸入或**輸出在輸入內** → 回傳中文錯誤字串（規則方向相反） | `paths.ensure_output_outside_inputs` ＋ `paths.is_within` 只取 pipeline 語意；fontfix 規則不同，不切換（記錄） |
+| P-5 | 輸出樹排除 | pipeline 有；`batch_convert.list_dwg` 沒有（只收 `.dwg`，輸出為 `out\dxf\*.dxf`，實際不會互相干擾） | 不改 list_dwg |
+| P-6 | 寫入權限 | dwg `convert_batch`：`os.access(W_OK)` 失敗 → `PermissionError("no write permission: <資料夾>")`；`batch_convert` 以寫入探測檔 `.write_test` 確認 | `paths.require_writable` 對應前者；探測檔做法不同，不切換 |
+| P-7 | 長路徑 | dwg 沒有專門處理（無 `\\?\` 前綴、無 MAX_PATH 檢查）；長路徑造成的 mkdir 失敗由 safe_tmpdir 略過該候選 | engkit 不新增長路徑處理；以「mkdir 失敗略過」的既有行為測試 |
+| P-8 | 相對路徑基準 | dwg `common.resolve`（S2 C-4）；scada 預設 CSV 以腳本資料夾為準；MEP `paths.output_root` 以專案根或 `MEP_OUTPUT_ROOT` 為準，且限制 run_id／檔名白名單、防 `..` 逸出 | 不新增 paths 版本（沿用 `config.resolve_path`）。scada 與 MEP 不在 S3 切換；MEP 的輸出沙箱屬其安全承諾，保留在原工具 |

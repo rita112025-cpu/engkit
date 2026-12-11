@@ -1,6 +1,6 @@
 # 遷移狀態
 
-最後更新：2026-12-11（Task S2）
+最後更新：2026-12-11（Task S3）
 
 ## 進度
 
@@ -9,7 +9,7 @@
 | S0 | 四工具清點、golden 機制 | 完成 |
 | S1 | 套件骨架、型別檢查 | 完成 |
 | S2 | hashing、logs、config；切換 scada-rack-dynamo | 完成 |
-| S3 | paths；切換 dwg_batch_tool 非 GUI 路徑 | 未開始 |
+| S3 | paths；切換 dwg_batch_tool 非 GUI 路徑 | 完成 |
 | S4 | exporters | 未開始 |
 | S5 | validators | 未開始 |
 | S6 | geometry；切換 MEP_tray | 未開始 |
@@ -22,12 +22,20 @@
 |---|---|---|---|
 | scada-rack-dynamo | `validate_racks.main` 的 `sys.stdout.reconfigure(errors="backslashreplace")` | `engkit.logs.safe_console_output` | 已切換 |
 | scada-rack-dynamo | `report_racks.main` 同上 | `engkit.logs.safe_console_output` | 已切換 |
-| dwg_batch_tool | `convert_single.sha256` | `engkit.hashing.sha256_file` | API 已有，未切換（S3） |
-| dwg_batch_tool | `convert_single.copy_hashed` | `engkit.hashing.copy_hashed` | API 已有，未切換（S3） |
+| dwg_batch_tool | `convert_single._short_path` | `engkit.paths.short_path`（compat 別名 `_short_path`） | 已切換 |
+| dwg_batch_tool | `convert_single._script_safe` | `engkit.paths.is_script_safe`（compat 別名） | 已切換 |
+| dwg_batch_tool | `convert_single.safe_tmpdir` | `engkit.paths.safe_tmpdir`（compat 轉發；其他批次模組仍經 convert_single 匯入） | 已切換 |
+| dwg_batch_tool | `convert_batch._ansi_ok` | `engkit.paths.is_ansi_representable`（compat 別名） | 已切換 |
+| dwg_batch_tool | `convert_batch` 寫入權限檢查 | `engkit.paths.require_writable` | 已切換 |
+| dwg_batch_tool | `pipeline.run_multiformat` 輸入／輸出關係檢查 | `engkit.paths.ensure_output_outside_inputs` | 已切換 |
+| dwg_batch_tool | `pipeline.run_multiformat` 輸出樹排除 | `engkit.paths.is_within` | 已切換 |
+| dwg_batch_tool | `fontfix.check_folders`（規則方向相反，P-4） | — | 不切換 |
+| dwg_batch_tool | `convert_single.sha256` | `engkit.hashing.sha256_file` | API 已有，未切換（待排） |
+| dwg_batch_tool | `convert_single.copy_hashed` | `engkit.hashing.copy_hashed` | API 已有，未切換（待排） |
 | dwg_batch_tool | `pipeline` 的 file_id／parsed_at | `engkit.hashing.sha256_text`／`utc_timestamp` | API 已有，未切換 |
-| dwg_batch_tool | `common.log_error`（資料夾形式） | `engkit.logs.log_error` | API 已有，未切換（S3） |
+| dwg_batch_tool | `common.log_error`（資料夾形式） | `engkit.logs.log_error` | API 已有，未切換（待排） |
 | dwg_batch_tool | `pipeline.py` 錯誤行 `file=… stage=…` | `engkit.logs.format_error` | API 已有，未切換 |
-| dwg_batch_tool | `common.decode_console` | `engkit.logs.decode_console` | API 已有，未切換（S3） |
+| dwg_batch_tool | `common.decode_console` | `engkit.logs.decode_console` | API 已有，未切換（待排） |
 | dwg_batch_tool | `common.load_config` | `engkit.config.load_config` | 只比對記錄（C-1～C-5），未切換 |
 | dwg_batch_tool | `common.resolve` | `engkit.config.resolve_path` | 只比對記錄，未切換 |
 | MEP_tray | `versioning.file_sha256` | `engkit.hashing.sha256_file`（結果相同） | 未切換 |
@@ -35,11 +43,12 @@
 
 ## 語意差異決策
 
-見 [SEMANTIC_DIFFS.md](SEMANTIC_DIFFS.md)：S2 共 H-1～H-6、L-1～L-6、C-1～C-7。
+見 [SEMANTIC_DIFFS.md](SEMANTIC_DIFFS.md)：S2 共 H-1～H-6、L-1～L-6、C-1～C-7；S3 共 P-1～P-8。
 
 ## 遺留項
 
-- scada 的 config 無切換對象（C-6）：預設 CSV 路徑的組法移到 S3（paths）。
+- scada 預設 CSV 路徑（以腳本資料夾為準）與 MEP 輸出沙箱：S3 只記錄（P-8），不切換。
+- dwg 的 hashing／logs／config 切換尚未排入計畫的任何 Task，需決定排在哪一步。
 - errors.log 四欄位只在 dwg pipeline 使用（L-2）；是否統一其他呼叫點屬行為修正，待確認。
 - JSON 物件雜湊不收進 engkit（H-5）。
 - scada `DynamoSyncTest` 既有失敗（`.dyn` 內嵌程式未同步），不在 engkit 範圍。
@@ -48,9 +57,9 @@
 
 | 套件 | 結果 |
 |---|---|
-| `pytest tests\engkit tests\parity` | 47 passed（engkit 37、parity 10） |
+| `pytest tests\engkit tests\parity` | 71 passed（engkit 57、parity 14） |
 | scada-rack-dynamo unittest | 85 ran，84 passed，1 failed（既有 DynamoSyncTest） |
-| dwg_batch_tool pytest | 547 passed（原 repo，S3 改在 `tools/` 重測） |
+| dwg_batch_tool pytest（`tools/`） | 切換前後皆 521 passed、26 skipped（skip 皆為 accoreconsole 未設定）；engkit `.venv` 與原 venv（未安裝 engkit，經 bootstrap）結果相同 |
 | MEP_tray pytest | 821 passed、1 skipped（`tools/` 快照） |
 | revit-crosscheck pytest | 34 passed |
-| `mypy --strict` | 零錯誤（4 個檔） |
+| `mypy --strict` | 零錯誤（6 個檔） |

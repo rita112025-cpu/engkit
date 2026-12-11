@@ -40,3 +40,12 @@
 ## D-08 compat.py 延後建立（已定，S2）
 - scada 被切換的部分原本是入口內兩行 inline 程式，沒有舊函式名要保留，所以 S2 不需要轉發層。
 - `compat.py` 在 S3 切換 dwg_batch_tool 時建立（`common.log_error`、`convert_single.sha256` 等舊名轉發）。
+
+## D-09 dwg_batch_tool 匯入 engkit 的方式（已定，S3）
+- `tools/dwg_batch_tool/scripts/engkit_bootstrap.py`，同 D-07（退回 `<engkit>/src`）。
+- `compat.py` 本次建立：`convert_single` 改為 `from engkit.compat import _short_path, _script_safe, safe_tmpdir`，`convert_batch` 改為 `from engkit.compat import _ansi_ok`；其他模組（fontfix_batch、layerbatch、textbatch、proxybatch、titleblock_batch）照舊 `from convert_single import safe_tmpdir`，不必修改。
+- 範圍只限 paths；dwg 的 hashing／logs／config 雖已有 engkit API，切換另排（一個模組×一個工具一組 commit）。
+
+## D-10 parity 測試的執行環境（已定，S3）
+- engkit `.venv` 安裝 `.[dev,scada,dwg,pdf,ifc]`，與 dwg_batch_tool 原環境的套件一致，`pytest tools\dwg_batch_tool\tests` 可直接在 engkit `.venv` 跑。
+- `tools/dwg_batch_tool` 沒有 `config.json`（不進版控），accoreconsole 測試因此 skip（26 個），這是預期的「無 AutoCAD 環境」基線。
