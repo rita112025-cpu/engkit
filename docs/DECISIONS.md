@@ -6,9 +6,9 @@
 - 理由：CLAUDE.md 第 7 節列 mypy 為首選；四個工具都沒有 pyright 設定；pyright 需要 Node，mypy 可直接放進 `.[dev]`。
 - 範圍：`python -m mypy src --strict` 零錯誤；`tests/` 不強制 strict（parity 測試大量呼叫原工具腳本）。
 
-## D-02 工具納入方式（待確認）
-- 暫行做法（S0–S1）：不複製，parity 測試以 `tests/parity/sources.py` 唯讀讀取原位置。解析順序：環境變數 `ENGKIT_SRC_<TOOL>` → `tools/<tool>/` → 同層原 repo。找不到就 skip 並標「待補」。
-- 建議（S2 起，第一次切換前執行）：以 `git archive <基準 commit>` 匯出**已提交**內容到 `tools/<tool>/`，在 `tools/<tool>/SOURCE.md` 記下來源 repo 與 commit。理由：
+## D-02 工具納入方式：git archive（已定，2026-12-11 使用者確認）
+- S0–S1 期間不複製，parity 測試以 `tests/parity/sources.py` 唯讀讀取原位置。解析順序：環境變數 `ENGKIT_SRC_<TOOL>` → `tools/<tool>/` → 同層原 repo。找不到就 skip 並標「待補」。
+- S2 起：以 `git archive HEAD` 匯出**已提交**內容到 `tools/<tool>/`（scada 用 `HEAD:SCADA機櫃`），各自的 `SOURCE.md` 記下來源 repo 與 commit。四個工具一次匯入（dwg 235、MEP 104、revit-cc 20、scada 26 個檔）。理由：
   - 不帶入未提交修改（dwg_batch_tool、MEP_tray 目前都有）、`venv/`、`.claude/worktrees/`、輸出資料夾與 `config.json`；
   - 切換時要改原工具程式（改呼叫 engkit），不應直接改原 repo。
 - 替代方案：git subtree（保留歷史，但體積大）；git submodule（無法在 engkit 內修改）。

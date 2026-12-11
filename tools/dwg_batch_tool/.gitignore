@@ -1,0 +1,18 @@
+.venv/
+output/
+input/
+__pycache__/
+.pytest_cache/
+environment_check.txt
+ErrorReports/
+baseline_results.txt
+.pytest_tmp/
+.coverage
+# local-only files (backup cleanup 2026-11-05)
+.pytest_tmp*/
+artifacts/
+*.bak_*
+shiba_gentleman_cafe*.png
+# machine-specific settings (copy config.example.json to config.json)
+config.json
+.pytest_*_run.log

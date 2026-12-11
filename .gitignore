@@ -15,8 +15,8 @@ venv/
 .pytest_cache/
 .mypy_cache/
 
-# 工具輸出／報表目錄
-output/
-reports/
-報表/
-crosscheck-report/
+# engkit 根目錄的輸出／報表目錄（只錨定根目錄；tools/ 內由各工具自己的 .gitignore 管理）
+/output/
+/reports/
+/報表/
+/crosscheck-report/
