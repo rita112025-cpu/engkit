@@ -12,6 +12,9 @@ import re
 import sys
 from collections import namedtuple
 
+import engkit_bootstrap  # noqa: F401  (engkit on sys.path during migration)
+from engkit.logs import safe_console_output
+
 # Column names are copied from scada_racks.py, which cannot be imported outside
 # Revit; tests/test_validate_racks.py checks that the two stay in sync.
 CODE_COLUMN = "編號"
@@ -186,8 +189,7 @@ def validate(rows, base_dir, room_cache=None):
 
 def main(argv):
     # A cp950 console cannot print every character in the CSV; never crash on output.
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(errors="backslashreplace")
+    safe_console_output(sys.stdout)
     path =argv[1] if len(argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), DEFAULT_CSV)
     try:
         rows = read_rows(path)

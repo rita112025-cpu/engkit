@@ -17,7 +17,9 @@ import html
 import os
 import sys
 
+import engkit_bootstrap  # noqa: F401  (engkit on sys.path during migration)
 import validate_racks as v
+from engkit.logs import safe_console_output
 
 OUTPUT_DIR = "報表"
 XLSX_NAME = "SCADA_設備清冊.xlsx"
@@ -263,8 +265,7 @@ def parse_args(argv):
 
 
 def main(argv):
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(errors="backslashreplace")
+    safe_console_output(sys.stdout)
     args = parse_args(argv)
     try:
         rows = v.read_rows(args.csv)
