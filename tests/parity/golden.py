@@ -76,7 +76,8 @@ class RunResult:
     stderr: list[str]
 
 
-def run_script(script: Path, args: list[str], cwd: Path, timeout: float = 120.0) -> RunResult:
+def run_script(script: Path, args: list[str], cwd: Path, timeout: float = 120.0,
+               extra_env: dict[str, str] | None = None) -> RunResult:
     """以目前的 Python 執行原工具腳本，強制 UTF-8 輸出以免 cp950 主控台影響快照。
 
     Args:
@@ -84,11 +85,13 @@ def run_script(script: Path, args: list[str], cwd: Path, timeout: float = 120.0)
         args: 命令列引數。
         cwd: 工作目錄。
         timeout: 秒數上限。
+        extra_env: 額外環境變數（例如以 PYTHONPATH 模擬缺少套件）。
 
     Returns:
         RunResult：exit code 與逐行 stdout/stderr（不含行尾）。
     """
     env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
+    env.update(extra_env or {})
     proc = subprocess.run([sys.executable, str(script), *args], cwd=cwd, env=env,
                           capture_output=True, timeout=timeout, check=False)
     return RunResult(proc.returncode,
