@@ -1,0 +1,33 @@
+# 決策紀錄
+
+狀態：**已定**＝依 CLAUDE.md 或事實可直接決定；**待確認**＝需使用者拍板，確認前照「暫行做法」執行。
+
+## D-01 型別檢查工具：mypy --strict（已定）
+- 理由：CLAUDE.md 第 7 節列 mypy 為首選；四個工具都沒有 pyright 設定；pyright 需要 Node，mypy 可直接放進 `.[dev]`。
+- 範圍：`python -m mypy src --strict` 零錯誤；`tests/` 不強制 strict（parity 測試大量呼叫原工具腳本）。
+
+## D-02 工具納入方式（待確認）
+- 暫行做法（S0–S1）：不複製，parity 測試以 `tests/parity/sources.py` 唯讀讀取原位置。解析順序：環境變數 `ENGKIT_SRC_<TOOL>` → `tools/<tool>/` → 同層原 repo。找不到就 skip 並標「待補」。
+- 建議（S2 起，第一次切換前執行）：以 `git archive <基準 commit>` 匯出**已提交**內容到 `tools/<tool>/`，在 `tools/<tool>/SOURCE.md` 記下來源 repo 與 commit。理由：
+  - 不帶入未提交修改（dwg_batch_tool、MEP_tray 目前都有）、`venv/`、`.claude/worktrees/`、輸出資料夾與 `config.json`；
+  - 切換時要改原工具程式（改呼叫 engkit），不應直接改原 repo。
+- 替代方案：git subtree（保留歷史，但體積大）；git submodule（無法在 engkit 內修改）。
+
+## D-03 scada-rack-dynamo 的來源（已定）
+- 採 `D:\github\dynamo-main\SCADA機櫃`（`eedbad7`，2026-11-24），不採 `D:\github\dynamo`（`75f2daf`，2026-11-18，較舊）。兩者同一個 remote（`rita112025-cpu/dynamo`）。
+
+## D-04 golden 快照格式（已定）
+- 位置：`tests/parity/golden/<tool>/<name>.json`；UTF-8、縮排 2、`sort_keys`、保留中文。
+- 內容：`exit_code`、`stdout`／`stderr`（逐行）、之後的報表類快照加 `files`（CSV 逐列、Excel 比儲存格值不比二進位）。
+- 環境相關字串（暫存路徑，含 repr 形式的雙反斜線）以 `<TMP>` 取代。
+- 原腳本以子行程執行，強制 `PYTHONIOENCODING=utf-8`，避免 cp950 主控台影響內容。
+- 更新快照只能明確執行 `pytest tests/parity --update-golden`（或 `ENGKIT_UPDATE_GOLDEN=1`）；快照不存在時測試失敗，不自動建立。
+- 輸入先複製到暫存資料夾再執行，讓相對模型路徑與房間快取不受原工具資料夾影響。
+
+## D-05 revit-crosscheck 待補清單（已定）
+- 原碼已在 `D:\github\revit-crosscheck`，盤點完成，不再整體標「待補」。
+- 仍待補：golden 快照（排在 S8）；exit code 2 與 engkit 0／1／3 契約的對應（見 TOOL_INVENTORY 6.4）。
+
+## D-06 契約不一致的處理方式（待確認）
+- TOOL_INVENTORY 第 6 節列出 10 項 CLAUDE.md 契約與原碼不一致之處。依「行為保持」原則，暫以**原碼實際行為**為準，CLAUDE.md 的描述視為待更正；每項在該模組的 Task 開始時寫入 `SEMANTIC_DIFFS.md` 並決定參數化方式。
+- 其中 6.7（MEP_tray 使用 ODA）需使用者確認紅線是否適用於 MEP_tray。
