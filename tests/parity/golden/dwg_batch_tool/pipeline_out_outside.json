@@ -1,0 +1,195 @@
+{
+  "exit_code": 0,
+  "files": {
+    "cad/attribs.csv": [
+      "source_file,source_type,source_location,evidence_level"
+    ],
+    "cad/block_summary.csv": [
+      "file,block_name,layer,count,first_x,first_y,first_z,scada_related,scada_related_by,source_file,source_type,source_location,evidence_level",
+      "<TMP>\\in\\drawing.dxf,RTU-01,SCADA-EQPT,1,1.0,2.0,0.0,true,block_name|layer,<TMP>\\in\\drawing.dxf,CAD,,PARSED"
+    ],
+    "cad/blocks.csv": [
+      "file,layer,block_name,x,y,z,rotation,xscale,yscale,zscale,handle,context,source_file,source_type,source_location,evidence_level",
+      "<TMP>\\in\\drawing.dxf,SCADA-EQPT,RTU-01,1.0,2.0,0.0,0,1,1,1,34,,<TMP>\\in\\drawing.dxf,CAD,34,PARSED"
+    ],
+    "cad/dimensions.csv": [
+      "source_file,source_type,source_location,evidence_level"
+    ],
+    "cad/file_index.csv": [
+      "source_file,source_type,source_location,evidence_level,dxf_version,entity_count,layer_count,block_count,text_count,status",
+      "<TMP>\\in\\drawing.dxf,CAD,,PARSED,AC1032,4,3,1,2,OK"
+    ],
+    "cad/json/drawing_<PATH_HASH:drawing.dxf>.json": [
+      "{\"index\": {\"dxf_version\": \"AC1032\", \"entity_count\": 4, \"layer_count\": 3, \"block_count\": 1, \"text_count\": 2}, \"layers\": [{\"file\": \"<TMP>\\\\in\\\\drawing.dxf\", \"layer\": \"0\", \"color\": 7, \"linetype\": \"Continuous\", \"entity_count\": 2}, {\"file\": \"<TMP>\\\\in\\\\drawing.dxf\", \"layer\": \"Defpoints\", \"color\": 7, \"linetype\": \"Continuous\", \"entity_count\": 0}, {\"file\": \"<TMP>\\\\in\\\\drawing.dxf\", \"layer\": \"SCADA-EQPT\", \"color\": 1, \"linetype\": \"Continuous\", \"entity_count\": 2}], \"texts\": [{\"file\": \"<TMP>\\\\in\\\\drawing.dxf\", \"layer\": \"SCADA-EQPT\", \"entity_type\": \"TEXT\", \"text\": \"SCADA RTU PANEL\", \"x\": 0.0, \"y\": 0.0, \"z\": 0.0, \"rotation\": 0, \"handle\": \"36\", \"context\": \"\", \"text_quality\": \"OK\"}, {\"file\": \"<TMP>\\\\in\\\\drawing.dxf\", \"layer\": \"0\", \"entity_type\": \"TEXT\", \"text\": \"Curtain Wall Panel\", \"x\": 0.0, \"y\": 0.0, \"z\": 0.0, \"rotation\": 0, \"handle\": \"37\", \"context\": \"\", \"text_quality\": \"OK\"}], \"blocks\": [{\"file\": \"<TMP>\\\\in\\\\drawing.dxf\", \"layer\": \"SCADA-EQPT\", \"block_name\": \"RTU-01\", \"x\": 1.0, \"y\": 2.0, \"z\": 0.0, \"rotation\": 0, \"xscale\": 1, \"yscale\": 1, \"zscale\": 1, \"handle\": \"34\", \"context\": \"\"}], \"dimensions\": [], \"attribs\": [], \"entity_types\": {\"INSERT\": 1, \"TEXT\": 2, \"CIRCLE\": 1}}"
+    ],
+    "cad/layers.csv": [
+      "file,layer,color,linetype,entity_count,source_file,source_type,source_location,evidence_level",
+      "<TMP>\\in\\drawing.dxf,0,7,Continuous,2,<TMP>\\in\\drawing.dxf,CAD,layers,PARSED",
+      "<TMP>\\in\\drawing.dxf,Defpoints,7,Continuous,0,<TMP>\\in\\drawing.dxf,CAD,layers,PARSED",
+      "<TMP>\\in\\drawing.dxf,SCADA-EQPT,1,Continuous,2,<TMP>\\in\\drawing.dxf,CAD,layers,PARSED"
+    ],
+    "cad/object_hits.csv": [
+      "file,source_type,handle,layer,block,text,x,y,z,confidence,hit_source,matched_keywords,match_count,source_file,source_location,evidence_level",
+      "<TMP>\\in\\drawing.dxf,CAD,2F,SCADA-EQPT,,SCADA-EQPT,,,,normal,LAYER_NAME,SCADA,1,<TMP>\\in\\drawing.dxf,2F,PARSED",
+      "<TMP>\\in\\drawing.dxf,CAD,34,SCADA-EQPT,RTU-01,RTU-01,1.0,2.0,0.0,normal,BLOCK_NAME,RTU,1,<TMP>\\in\\drawing.dxf,34,PARSED",
+      "<TMP>\\in\\drawing.dxf,CAD,36,SCADA-EQPT,,SCADA RTU PANEL,0.0,0.0,0.0,high_confidence,TEXT,SCADA|RTU|RTU PANEL,3,<TMP>\\in\\drawing.dxf,36,PARSED"
+    ],
+    "cad/scada_excluded.csv": [
+      "file,keyword,source_type,layer,block,text,x,y,z,handle,confidence,hit_source,source_file,source_location,evidence_level",
+      "<TMP>\\in\\drawing.dxf,PANEL,CAD,0,,Curtain Wall Panel,0.0,0.0,0.0,37,excluded_noise,TEXT,<TMP>\\in\\drawing.dxf,37,PARSED"
+    ],
+    "cad/scada_hits.csv": [
+      "file,keyword,source_type,layer,block,text,x,y,z,handle,confidence,hit_source,source_file,source_location,evidence_level",
+      "<TMP>\\in\\drawing.dxf,SCADA,CAD,SCADA-EQPT,,SCADA-EQPT,,,,2F,normal,LAYER_NAME,<TMP>\\in\\drawing.dxf,2F,PARSED",
+      "<TMP>\\in\\drawing.dxf,RTU,CAD,SCADA-EQPT,RTU-01,RTU-01,1.0,2.0,0.0,34,normal,BLOCK_NAME,<TMP>\\in\\drawing.dxf,34,PARSED",
+      "<TMP>\\in\\drawing.dxf,SCADA,CAD,SCADA-EQPT,,SCADA RTU PANEL,0.0,0.0,0.0,36,normal,TEXT,<TMP>\\in\\drawing.dxf,36,PARSED",
+      "<TMP>\\in\\drawing.dxf,RTU,CAD,SCADA-EQPT,,SCADA RTU PANEL,0.0,0.0,0.0,36,normal,TEXT,<TMP>\\in\\drawing.dxf,36,PARSED",
+      "<TMP>\\in\\drawing.dxf,RTU PANEL,CAD,SCADA-EQPT,,SCADA RTU PANEL,0.0,0.0,0.0,36,high_confidence,TEXT,<TMP>\\in\\drawing.dxf,36,PARSED"
+    ],
+    "cad/texts.csv": [
+      "file,layer,entity_type,text,x,y,z,rotation,handle,context,text_quality,source_file,source_type,source_location,evidence_level",
+      "<TMP>\\in\\drawing.dxf,SCADA-EQPT,TEXT,SCADA RTU PANEL,0.0,0.0,0.0,0,36,,OK,<TMP>\\in\\drawing.dxf,CAD,36,PARSED",
+      "<TMP>\\in\\drawing.dxf,0,TEXT,Curtain Wall Panel,0.0,0.0,0.0,0,37,,OK,<TMP>\\in\\drawing.dxf,CAD,37,PARSED"
+    ],
+    "cross_reference/coverage.csv": [
+      "check_type,status,reason,a_count,b_count,source_type,evidence_level",
+      "OBJECT_VS_BOQ,PERFORMED,,1,2,CrossReference,DERIVED",
+      "KEYWORD_VS_REQUIREMENT,NOT_TESTED,Requirement source unavailable: no requirement records parsed from supplied documents.,3,0,CrossReference,DERIVED",
+      "CLASH_VS_OBJECT,NOT_TESTED,No side-A records in supplied sources.,0,3,CrossReference,DERIVED"
+    ],
+    "cross_reference/cross_reference.csv": [
+      "check_type,source_a,source_b,key,value_a,value_b,result,confidence,match_basis,compliance_status,evidence_a,evidence_b,note,source_file,source_type,source_location,evidence_level,specification_conflicts_json,candidate_count",
+      "CAD_OBJECT_VS_BOQ,<TMP>\\in\\drawing.dxf,<TMP>\\in\\中文 子資料夾\\boq.csv,RTU01,RTU-01,RTU01,NORMALIZED_MATCH,0.9,NAME_NORMALIZED,NOT_EVALUATED,\"{\"\"source_file\"\": \"\"<TMP>\\\\in\\\\drawing.dxf\"\", \"\"source_type\"\": \"\"CAD\"\", \"\"source_location\"\": \"\"34\"\", \"\"evidence_level\"\": \"\"PARSED\"\", \"\"object_id\"\": \"\"<PATH_HASH:drawing.dxf>:34\"\", \"\"object_type\"\": \"\"INSERT\"\", \"\"name\"\": \"\"RTU-01\"\", \"\"properties_json\"\": \"\"{\\\"\"file\\\"\": \\\"\"<TMP>\\\\\\\\in\\\\\\\\drawing.dxf\\\"\", \\\"\"layer\\\"\": \\\"\"SCADA-EQPT\\\"\", \\\"\"block_name\\\"\": \\\"\"RTU-01\\\"\", \\\"\"x\\\"\": 1.0, \\\"\"y\\\"\": 2.0, \\\"\"z\\\"\": 0.0, \\\"\"rotation\\\"\": 0, \\\"\"xscale\\\"\": 1, \\\"\"yscale\\\"\": 1, \\\"\"zscale\\\"\": 1, \\\"\"handle\\\"\": \\\"\"34\\\"\", \\\"\"context\\\"\": \\\"\"\\\"\", \\\"\"attributes\\\"\": []}\"\", \"\"layer\"\": \"\"SCADA-EQPT\"\", \"\"handle\"\": \"\"34\"\", \"\"x\"\": 1.0, \"\"y\"\": 2.0, \"\"z\"\": 0.0, \"\"context\"\": \"\"\"\", \"\"specification\"\": null, \"\"raw_name\"\": \"\"RTU-01\"\", \"\"normalized_name\"\": \"\"RTU01\"\"}\",\"{\"\"source_file\"\": \"\"<TMP>\\\\in\\\\中文 子資料夾\\\\boq.csv\"\", \"\"source_type\"\": \"\"Excel\"\", \"\"source_location\"\": \"\"CSV!row:2\"\", \"\"evidence_level\"\": \"\"PARSED\"\", \"\"sheet\"\": \"\"CSV\"\", \"\"row_number\"\": 2, \"\"item_no\"\": \"\"001\"\", \"\"model\"\": \"\"RTU01\"\", \"\"description\"\": \"\"Remote Terminal Unit\"\", \"\"quantity\"\": 3.0, \"\"unit\"\": \"\"ea\"\", \"\"unit_price\"\": \"\"\"\", \"\"amount\"\": \"\"\"\", \"\"raw_name\"\": \"\"RTU01\"\", \"\"normalized_name\"\": \"\"RTU01\"\"}\",\"Names/specification statements only; quantity, delivery and requirement compliance are not evaluated.\",<TMP>\\in\\drawing.dxf,CrossReference,CAD_OBJECT_VS_BOQ,DERIVED,[],1",
+      "OBJECT_VS_BOQ,,<TMP>\\in\\中文 子資料夾\\boq.csv,TRAYX600,,TRAY-X600,MISSING_A,0,NO_NAME_EVIDENCE,NOT_EVALUATED,{},\"{\"\"source_file\"\": \"\"<TMP>\\\\in\\\\中文 子資料夾\\\\boq.csv\"\", \"\"source_type\"\": \"\"Excel\"\", \"\"source_location\"\": \"\"CSV!row:3\"\", \"\"evidence_level\"\": \"\"PARSED\"\", \"\"sheet\"\": \"\"CSV\"\", \"\"row_number\"\": 3, \"\"item_no\"\": \"\"002\"\", \"\"model\"\": \"\"TRAY-X600\"\", \"\"description\"\": \"\"Cable Tray\"\", \"\"quantity\"\": 1.0, \"\"unit\"\": \"\"ea\"\", \"\"unit_price\"\": \"\"\"\", \"\"amount\"\": \"\"\"\", \"\"raw_name\"\": \"\"TRAY-X600\"\", \"\"normalized_name\"\": \"\"TRAYX600\"\"}\",No eligible object name in supplied CAD/IFC scope; not proof of a missing physical item.,<TMP>\\in\\中文 子資料夾\\boq.csv,CrossReference,OBJECT_VS_BOQ,DERIVED,,"
+    ],
+    "database/boq_items.csv": [
+      "source_file,source_type,source_location,evidence_level,sheet,row_number,item_no,description,model,specification,quantity,unit,unit_price,amount,revision,remarks,system,location,station,floor,raw_name,normalized_name,page,pdf_page,printed_page,table_index,quantity_text,parse_warnings_json,tags,citation",
+      "<TMP>\\in\\中文 子資料夾\\boq.csv,Excel,CSV!row:2,PARSED,CSV,2,001,Remote Terminal Unit,RTU01,,3.0,ea,,,,,,,,,RTU01,RTU01,,,,,,,,",
+      "<TMP>\\in\\中文 子資料夾\\boq.csv,Excel,CSV!row:3,PARSED,CSV,3,002,Cable Tray,TRAY-X600,,1.0,ea,,,,,,,,,TRAY-X600,TRAYX600,,,,,,,,"
+    ],
+    "database/clashes.csv": [
+      "source_file,source_type,source_location,evidence_level,clash_id,clash_name,discipline_a,discipline_b,object_a,object_b,status,distance,x,y,z,path_a,path_b,properties_json,created_date,updated_date,object_a_type,object_b_type,object_a_source,object_b_source"
+    ],
+    "database/cross_reference_results.csv": [
+      "source_file,source_type,source_location,evidence_level,check_type,source_a,source_b,key,value_a,value_b,result,confidence,evidence_a,evidence_b,note,match_basis,compliance_status,specification_conflicts_json,candidate_count",
+      "<TMP>\\in\\drawing.dxf,CrossReference,CAD_OBJECT_VS_BOQ,DERIVED,CAD_OBJECT_VS_BOQ,<TMP>\\in\\drawing.dxf,<TMP>\\in\\中文 子資料夾\\boq.csv,RTU01,RTU-01,RTU01,NORMALIZED_MATCH,0.9,\"{\"\"source_file\"\": \"\"<TMP>\\\\in\\\\drawing.dxf\"\", \"\"source_type\"\": \"\"CAD\"\", \"\"source_location\"\": \"\"34\"\", \"\"evidence_level\"\": \"\"PARSED\"\", \"\"object_id\"\": \"\"<PATH_HASH:drawing.dxf>:34\"\", \"\"object_type\"\": \"\"INSERT\"\", \"\"name\"\": \"\"RTU-01\"\", \"\"properties_json\"\": \"\"{\\\"\"file\\\"\": \\\"\"<TMP>\\\\\\\\in\\\\\\\\drawing.dxf\\\"\", \\\"\"layer\\\"\": \\\"\"SCADA-EQPT\\\"\", \\\"\"block_name\\\"\": \\\"\"RTU-01\\\"\", \\\"\"x\\\"\": 1.0, \\\"\"y\\\"\": 2.0, \\\"\"z\\\"\": 0.0, \\\"\"rotation\\\"\": 0, \\\"\"xscale\\\"\": 1, \\\"\"yscale\\\"\": 1, \\\"\"zscale\\\"\": 1, \\\"\"handle\\\"\": \\\"\"34\\\"\", \\\"\"context\\\"\": \\\"\"\\\"\", \\\"\"attributes\\\"\": []}\"\", \"\"layer\"\": \"\"SCADA-EQPT\"\", \"\"handle\"\": \"\"34\"\", \"\"x\"\": 1.0, \"\"y\"\": 2.0, \"\"z\"\": 0.0, \"\"context\"\": \"\"\"\", \"\"specification\"\": null, \"\"raw_name\"\": \"\"RTU-01\"\", \"\"normalized_name\"\": \"\"RTU01\"\"}\",\"{\"\"source_file\"\": \"\"<TMP>\\\\in\\\\中文 子資料夾\\\\boq.csv\"\", \"\"source_type\"\": \"\"Excel\"\", \"\"source_location\"\": \"\"CSV!row:2\"\", \"\"evidence_level\"\": \"\"PARSED\"\", \"\"sheet\"\": \"\"CSV\"\", \"\"row_number\"\": 2, \"\"item_no\"\": \"\"001\"\", \"\"model\"\": \"\"RTU01\"\", \"\"description\"\": \"\"Remote Terminal Unit\"\", \"\"quantity\"\": 3.0, \"\"unit\"\": \"\"ea\"\", \"\"unit_price\"\": \"\"\"\", \"\"amount\"\": \"\"\"\", \"\"raw_name\"\": \"\"RTU01\"\", \"\"normalized_name\"\": \"\"RTU01\"\"}\",\"Names/specification statements only; quantity, delivery and requirement compliance are not evaluated.\",NAME_NORMALIZED,NOT_EVALUATED,[],1",
+      "<TMP>\\in\\中文 子資料夾\\boq.csv,CrossReference,OBJECT_VS_BOQ,DERIVED,OBJECT_VS_BOQ,,<TMP>\\in\\中文 子資料夾\\boq.csv,TRAYX600,,TRAY-X600,MISSING_A,0,{},\"{\"\"source_file\"\": \"\"<TMP>\\\\in\\\\中文 子資料夾\\\\boq.csv\"\", \"\"source_type\"\": \"\"Excel\"\", \"\"source_location\"\": \"\"CSV!row:3\"\", \"\"evidence_level\"\": \"\"PARSED\"\", \"\"sheet\"\": \"\"CSV\"\", \"\"row_number\"\": 3, \"\"item_no\"\": \"\"002\"\", \"\"model\"\": \"\"TRAY-X600\"\", \"\"description\"\": \"\"Cable Tray\"\", \"\"quantity\"\": 1.0, \"\"unit\"\": \"\"ea\"\", \"\"unit_price\"\": \"\"\"\", \"\"amount\"\": \"\"\"\", \"\"raw_name\"\": \"\"TRAY-X600\"\", \"\"normalized_name\"\": \"\"TRAYX600\"\"}\",No eligible object name in supplied CAD/IFC scope; not proof of a missing physical item.,NO_NAME_EVIDENCE,NOT_EVALUATED,,"
+    ],
+    "database/document_sections.csv": [
+      "source_file,source_type,source_location,evidence_level,section_id,section,parent_section,heading,level,kind,source_order,page,text,original_text,cells_json,pdf_page,printed_page,citation",
+      "<TMP>\\in\\中文 子資料夾\\boq.csv,Excel,CSV!row:1,PARSED,,CSV,,,,table_row,1,,,,\"[\"\"Item No.\"\", \"\"Model\"\", \"\"Description\"\", \"\"Qty\"\", \"\"Unit\"\"]\",,,",
+      "<TMP>\\in\\中文 子資料夾\\boq.csv,Excel,CSV!row:2,PARSED,,CSV,,,,table_row,2,,,,\"[\"\"001\"\", \"\"RTU01\"\", \"\"Remote Terminal Unit\"\", \"\"3\"\", \"\"ea\"\"]\",,,",
+      "<TMP>\\in\\中文 子資料夾\\boq.csv,Excel,CSV!row:3,PARSED,,CSV,,,,table_row,3,,,,\"[\"\"002\"\", \"\"TRAY-X600\"\", \"\"Cable Tray\"\", \"\"1\"\", \"\"ea\"\"]\",,,"
+    ],
+    "database/documents.csv": [
+      "source_file,source_type,source_location,evidence_level,document_id,page,text,heading_candidate,section_candidate,table_candidate,status,keyword,text_excerpt,section,pdf_page,printed_page,citation"
+    ],
+    "database/engineering_objects.csv": [
+      "source_file,source_type,source_location,evidence_level,object_id,object_type,name,raw_name,normalized_name,system,layer,level,space,guid,handle,x,y,z,width,height,length,properties_json,specification,boq_compare_eligible,comparison_role,tag",
+      "<TMP>\\in\\drawing.dxf,CAD,36,PARSED,<PATH_HASH:drawing.dxf>:36,TEXT,SCADA RTU PANEL,SCADA RTU PANEL,SCADARTUPANEL,,SCADA-EQPT,,,,36,0.0,0.0,0.0,,,,\"{\"\"file\"\": \"\"<TMP>\\\\in\\\\drawing.dxf\"\", \"\"layer\"\": \"\"SCADA-EQPT\"\", \"\"entity_type\"\": \"\"TEXT\"\", \"\"text\"\": \"\"SCADA RTU PANEL\"\", \"\"x\"\": 0.0, \"\"y\"\": 0.0, \"\"z\"\": 0.0, \"\"rotation\"\": 0, \"\"handle\"\": \"\"36\"\", \"\"context\"\": \"\"\"\", \"\"text_quality\"\": \"\"OK\"\"}\",,,,",
+      "<TMP>\\in\\drawing.dxf,CAD,37,PARSED,<PATH_HASH:drawing.dxf>:37,TEXT,Curtain Wall Panel,Curtain Wall Panel,CURTAINWALLPANEL,,0,,,,37,0.0,0.0,0.0,,,,\"{\"\"file\"\": \"\"<TMP>\\\\in\\\\drawing.dxf\"\", \"\"layer\"\": \"\"0\"\", \"\"entity_type\"\": \"\"TEXT\"\", \"\"text\"\": \"\"Curtain Wall Panel\"\", \"\"x\"\": 0.0, \"\"y\"\": 0.0, \"\"z\"\": 0.0, \"\"rotation\"\": 0, \"\"handle\"\": \"\"37\"\", \"\"context\"\": \"\"\"\", \"\"text_quality\"\": \"\"OK\"\"}\",,,,",
+      "<TMP>\\in\\drawing.dxf,CAD,34,PARSED,<PATH_HASH:drawing.dxf>:34,INSERT,RTU-01,RTU-01,RTU01,,SCADA-EQPT,,,,34,1.0,2.0,0.0,,,,\"{\"\"file\"\": \"\"<TMP>\\\\in\\\\drawing.dxf\"\", \"\"layer\"\": \"\"SCADA-EQPT\"\", \"\"block_name\"\": \"\"RTU-01\"\", \"\"x\"\": 1.0, \"\"y\"\": 2.0, \"\"z\"\": 0.0, \"\"rotation\"\": 0, \"\"xscale\"\": 1, \"\"yscale\"\": 1, \"\"zscale\"\": 1, \"\"handle\"\": \"\"34\"\", \"\"context\"\": \"\"\"\", \"\"attributes\"\": []}\",,,,"
+    ],
+    "database/project.db": "<binary>",
+    "database/project_files.csv": [
+      "source_file,source_type,source_location,evidence_level,file_id,revision,revision_label,revision_status,revision_basis,file_hash,parsed_at,status,error",
+      "<TMP>\\in\\drawing.dxf,DXF,,PARSED,<PATH_HASH:drawing.dxf>,,,unknown,,c94f8d706dbace72a3cbeb337aea515524fc850d9dafc846245fb870196fef3f,<TS>,OK,",
+      "<TMP>\\in\\中文 子資料夾\\boq.csv,CSV,,PARSED,<PATH_HASH:中文 子資料夾/boq.csv>,,,unknown,,f59df6063742d1ec6f571f35f77fcba4bfb212657d571841b0b94b13f85e2e82,<TS>,OK,"
+    ],
+    "database/requirements.csv": [
+      "source_file,source_type,source_location,evidence_level,requirement_id,section,page,requirement_text,original_text,keyword,category,responsible_party,status,requirement_confidence,subject,table_index,row_number,column_headers_json,row_context_json,merged_cells_json,requirement_fragments_json"
+    ],
+    "docx/docx_sections.csv": [
+      "source_file,source_type,source_location,evidence_level,section_id,section,parent_section,heading,level,kind,source_order,page,text,original_text,cells_json,pdf_page,printed_page,citation"
+    ],
+    "docx/docx_tables.csv": [
+      "source_file,source_type,source_location,evidence_level,section_id,section,parent_section,heading,level,kind,source_order,page,text,original_text,cells_json,pdf_page,printed_page,citation"
+    ],
+    "docx/requirements.csv": [
+      "source_file,source_type,source_location,evidence_level,requirement_id,section,page,requirement_text,original_text,keyword,category,responsible_party,status,requirement_confidence,subject,table_index,row_number,column_headers_json,row_context_json,merged_cells_json,requirement_fragments_json"
+    ],
+    "excel/boq_compare.csv": [
+      "source_file,source_type,source_location,evidence_level"
+    ],
+    "excel/boq_items.csv": [
+      "source_file,source_type,source_location,evidence_level,sheet,row_number,item_no,model,description,quantity,unit,unit_price,amount,raw_name,normalized_name",
+      "<TMP>\\in\\中文 子資料夾\\boq.csv,Excel,CSV!row:2,PARSED,CSV,2,001,RTU01,Remote Terminal Unit,3.0,ea,,,RTU01,RTU01",
+      "<TMP>\\in\\中文 子資料夾\\boq.csv,Excel,CSV!row:3,PARSED,CSV,3,002,TRAY-X600,Cable Tray,1.0,ea,,,TRAY-X600,TRAYX600"
+    ],
+    "excel/boq_summary.csv": [
+      "source_file,source_type,source_location,evidence_level,sheet,items",
+      "<TMP>\\in\\中文 子資料夾\\boq.csv,Excel,CSV,PARSED,CSV,2"
+    ],
+    "excel/excel_sheets.csv": [
+      "source_file,source_type,source_location,evidence_level,sheet,header_row,is_boq,items",
+      "<TMP>\\in\\中文 子資料夾\\boq.csv,Excel,CSV,PARSED,CSV,1,True,2"
+    ],
+    "excel/excel_tables.csv": [
+      "source_file,source_type,source_location,evidence_level,section,kind,source_order,cells_json",
+      "<TMP>\\in\\中文 子資料夾\\boq.csv,Excel,CSV!row:1,PARSED,CSV,table_row,1,\"[\"\"Item No.\"\", \"\"Model\"\", \"\"Description\"\", \"\"Qty\"\", \"\"Unit\"\"]\"",
+      "<TMP>\\in\\中文 子資料夾\\boq.csv,Excel,CSV!row:2,PARSED,CSV,table_row,2,\"[\"\"001\"\", \"\"RTU01\"\", \"\"Remote Terminal Unit\"\", \"\"3\"\", \"\"ea\"\"]\"",
+      "<TMP>\\in\\中文 子資料夾\\boq.csv,Excel,CSV!row:3,PARSED,CSV,table_row,3,\"[\"\"002\"\", \"\"TRAY-X600\"\", \"\"Cable Tray\"\", \"\"1\"\", \"\"ea\"\"]\""
+    ],
+    "ifc/ifc_objects.csv": [
+      "source_file,source_type,source_location,evidence_level,object_id,object_type,name,raw_name,normalized_name,system,layer,level,space,guid,handle,x,y,z,width,height,length,properties_json,specification,boq_compare_eligible,comparison_role,tag"
+    ],
+    "ifc/ifc_spaces.csv": [
+      "source_file,source_type,source_location,evidence_level,object_id,object_type,name,raw_name,normalized_name,system,layer,level,space,guid,handle,x,y,z,width,height,length,properties_json,specification,boq_compare_eligible,comparison_role,tag"
+    ],
+    "ifc/ifc_summary.csv": [
+      "source_file,source_type,source_location,evidence_level"
+    ],
+    "ifc/ifc_systems.csv": [
+      "source_file,source_type,source_location,evidence_level,object_id,object_type,name,raw_name,normalized_name,system,layer,level,space,guid,handle,x,y,z,width,height,length,properties_json,specification,boq_compare_eligible,comparison_role,tag"
+    ],
+    "navisworks/navis_clashes.csv": [
+      "source_file,source_type,source_location,evidence_level,clash_id,clash_name,discipline_a,discipline_b,object_a,object_b,status,distance,x,y,z,path_a,path_b,properties_json,created_date,updated_date,object_a_type,object_b_type,object_a_source,object_b_source"
+    ],
+    "navisworks/navis_summary.csv": [
+      "source_file,source_type,source_location,evidence_level"
+    ],
+    "pdf/boq_items.csv": [
+      "source_file,source_type,source_location,evidence_level,sheet,row_number,item_no,description,model,specification,quantity,unit,unit_price,amount,revision,remarks,system,location,station,floor,raw_name,normalized_name,page,pdf_page,printed_page,table_index,quantity_text,parse_warnings_json,tags,citation"
+    ],
+    "pdf/boq_skipped.csv": [
+      "source_file,source_type,source_location,evidence_level,section_id,section,parent_section,heading,level,kind,source_order,page,text,original_text,cells_json,pdf_page,printed_page,citation"
+    ],
+    "pdf/pdf_hits.csv": [
+      "source_file,source_type,source_location,evidence_level,document_id,page,text,heading_candidate,section_candidate,table_candidate,status,keyword,text_excerpt,section,pdf_page,printed_page,citation"
+    ],
+    "pdf/pdf_pages.csv": [
+      "source_file,source_type,source_location,evidence_level,document_id,page,text,heading_candidate,section_candidate,table_candidate,status,keyword,text_excerpt,section,pdf_page,printed_page,citation"
+    ],
+    "pdf/pdf_sections.csv": [
+      "source_file,source_type,source_location,evidence_level,section_id,section,parent_section,heading,level,kind,source_order,page,text,original_text,cells_json,pdf_page,printed_page,citation"
+    ],
+    "pdf/pdf_summary.csv": [
+      "source_file,source_type,source_location,evidence_level"
+    ]
+  },
+  "payload": {
+    "log": [
+      "OK drawing.dxf: OK ",
+      "OK boq.csv: OK ",
+      "OK Completed"
+    ],
+    "summary": {
+      "dwg": 0,
+      "dxf": 1,
+      "exit_code": 0,
+      "failed": 0,
+      "failed_files": [],
+      "fatal": "",
+      "keyword_hits": 5,
+      "ok": 2,
+      "skipped": 0,
+      "stopped": false,
+      "suspect_texts": 0,
+      "total": 2,
+      "unique_objects": 3,
+      "warnings": 0
+    }
+  },
+  "python": "3.12",
+  "stderr": []
+}

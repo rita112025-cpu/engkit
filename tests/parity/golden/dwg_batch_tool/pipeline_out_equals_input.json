@@ -1,0 +1,9 @@
+{
+  "exit_code": 1,
+  "files": {},
+  "payload": {
+    "error": "ValueError: Output must not contain the input folder or equal a selected input"
+  },
+  "python": "3.12",
+  "stderr": []
+}
