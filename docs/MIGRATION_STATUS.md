@@ -57,7 +57,7 @@
 
 | 套件 | 結果 |
 |---|---|
-| `pytest tests\engkit tests\parity` | 71 passed（engkit 57、parity 14） |
+| `pytest tests\engkit tests\parity` | 74 passed（engkit 57、parity 17） |
 | scada-rack-dynamo unittest | 85 ran，84 passed，1 failed（既有 DynamoSyncTest） |
 | dwg_batch_tool pytest（`tools/`） | 切換前後皆 521 passed、26 skipped（skip 皆為 accoreconsole 未設定）；engkit `.venv` 與原 venv（未安裝 engkit，經 bootstrap）結果相同 |
 | MEP_tray pytest | 821 passed、1 skipped（`tools/` 快照） |
