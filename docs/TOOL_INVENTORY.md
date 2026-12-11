@@ -26,7 +26,7 @@
 | `excel_rack_families.py` | 233 | Excel 機櫃表 → CSV 與 Dynamo 程式 | 前半是，後半內嵌 Revit |
 
 - 測試框架：unittest，`tests/` 8 個檔。
-- **現行基線：85 個測試、84 通過、1 失敗**（CLAUDE.md 寫 79 個，已過時）。
+- **現行基線：85 個測試、84 通過、1 失敗**（`tools/` 快照與原 repo 相同；engkit `.venv` 需安裝 `.[scada]` 才有 openpyxl，否則 65 個中 2 個 import 錯誤）（CLAUDE.md 寫 79 個，已過時）。
   - 失敗：`test_rack_families.DynamoSyncTest.test_embedded_python_matches_source`。`SCADA_Racks_SoW_V6.dyn` 內嵌的 Python 與 `scada_racks.py` 不同步（`family_defaults` 簽章不同），屬原工具既有狀態，engkit 不修。
 - 依賴：標準庫；`openpyxl`（僅 report 的 Excel 輸出）；Revit/Dynamo（`scada_racks.py`）。
 - 沒有設定檔：CSV 路徑由命令列參數給，預設是工具資料夾內的 `SCADA_Racks_SoW_V6.csv`。
@@ -62,7 +62,8 @@
 | MEP_tray | pytest（預設排除 autocad/revit/slow） | **840 passed、2 failed、2 skipped、26 deselected** |
 
 - dwg_batch_tool：CLAUDE.md 記的 325 collected／約 301 passed＋24 skipped 已過時；S3 的「維持基線」應改以 547 為準，無 AutoCAD 環境的數字需在該環境另測。
-- MEP_tray 兩個失敗：`test_addin_manifest::test_inventory_default_folder_and_no_hardcoded_rules`、`test_docs::test_architecture_mentions_every_module_and_existing_tests`。推測與工作樹未提交的 `.cs` 修改及未追蹤的 `hanger_batch_csv.py` 有關（未驗證）；以已提交內容匯出到 `tools/` 後需重測。
+- MEP_tray 以**已提交內容**（`tools/mep_tray`，`7075389`）重測：**821 passed、1 skipped、26 deselected、0 failed**。原 repo 工作樹的 2 個失敗確認來自未提交修改，S2 起以 821 為基線。
+- （原 repo 工作樹結果）MEP_tray 兩個失敗：`test_addin_manifest::test_inventory_default_folder_and_no_hardcoded_rules`、`test_docs::test_architecture_mentions_every_module_and_existing_tests`。推測與工作樹未提交的 `.cs` 修改及未追蹤的 `hanger_batch_csv.py` 有關（未驗證）；以已提交內容匯出到 `tools/` 後需重測。
 - 執行方式：dwg_batch_tool 與 MEP_tray 都以 `D:\github\dwg_batch_tool\.venv` 的 Python 3.12.10 執行，`--basetemp` 指向工作階段暫存區，未寫入原 repo。
 
 ## 3. 橫切能力分布（原函式位置）

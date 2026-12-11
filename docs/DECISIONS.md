@@ -31,3 +31,12 @@
 ## D-06 契約不一致的處理方式（待確認）
 - TOOL_INVENTORY 第 6 節列出 10 項 CLAUDE.md 契約與原碼不一致之處。依「行為保持」原則，暫以**原碼實際行為**為準，CLAUDE.md 的描述視為待更正；每項在該模組的 Task 開始時寫入 `SEMANTIC_DIFFS.md` 並決定參數化方式。
 - 其中 6.7（MEP_tray 使用 ODA）需使用者確認紅線是否適用於 MEP_tray。
+
+## D-07 工具腳本如何匯入 engkit（已定，S2）
+- `tools/scada_rack_dynamo/engkit_bootstrap.py`：已安裝 engkit 就直接用；沒安裝時把 `<engkit>/src` 加進 `sys.path`。
+- 理由：原入口 `python validate_racks.py` 要在未安裝 engkit 的 Python 上照常執行（已用系統 Python 驗證）。
+- Revit／Dynamo 內嵌程式（`scada_racks.py`）不匯入 engkit；S6 處理時另行決定。
+
+## D-08 compat.py 延後建立（已定，S2）
+- scada 被切換的部分原本是入口內兩行 inline 程式，沒有舊函式名要保留，所以 S2 不需要轉發層。
+- `compat.py` 在 S3 切換 dwg_batch_tool 時建立（`common.log_error`、`convert_single.sha256` 等舊名轉發）。
