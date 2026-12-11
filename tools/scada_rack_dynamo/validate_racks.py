@@ -6,14 +6,14 @@
 
 import csv
 import json
-import math
 import os
 import re
 import sys
-from collections import namedtuple
 
 import engkit_bootstrap  # noqa: F401  (engkit on sys.path during migration)
+from engkit.compat import _finite
 from engkit.logs import safe_console_output
+from engkit.validators import ERROR, WARNING, Issue, count_levels, duplicate_key, exit_code
 
 # Column names are copied from scada_racks.py, which cannot be imported outside
 # Revit; tests/test_validate_racks.py checks that the two stay in sync.
@@ -36,12 +36,6 @@ CONTROL_CHARS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 # Characters Windows file names cannot contain; scada_racks.family_name uses the same set.
 FAMILY_NAME_BAD = re.compile(r'[\\/:*?"<>|]')
 
-ERROR = "錯誤"
-WARNING = "警告"
-
-Issue = namedtuple("Issue", "level code column message")
-
-
 def read_rows(path):
     with open(path, encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
@@ -62,14 +56,6 @@ def load_room_cache(base_dir):
 
 def _value(row, column):
     return (row.get(column) or "").strip()
-
-
-def _finite(text):
-    try:
-        n = float(text)
-    except ValueError:
-        return None
-    return n if math.isfinite(n) else None
 
 
 def match_room(rooms, keyword):
@@ -178,7 +164,7 @@ def validate(rows, base_dir, room_cache=None):
         numbered.append((line, code, row))
         # Codes differing only in case or surrounding spaces name the same rack.
         # Same rule scada_racks.build_families uses (casefold), so validate agrees with Revit.
-        key = _value(row, CODE_COLUMN).casefold()
+        key = duplicate_key(row.get(CODE_COLUMN) or "")
         if key in seen:
             issues.append(Issue(ERROR, code, CODE_COLUMN, "編號重複（第 %d、%d 列）" % (seen[key], line)))
         elif key:
@@ -199,9 +185,9 @@ def main(argv):
     issues = validate(rows, os.path.dirname(os.path.abspath(path)))
     for i in issues:
         print("[%s] %s %s: %s" % (i.level, i.code, i.column, i.message))
-    errors = sum(1 for i in issues if i.level == ERROR)
-    print("共 %d 台；錯誤 %d、警告 %d" % (len(rows), errors, len(issues) - errors))
-    return 1 if errors else 0
+    errors, warnings = count_levels(issues)
+    print("共 %d 台；錯誤 %d、警告 %d" % (len(rows), errors, warnings))
+    return exit_code(issues)
 
 
 if __name__ == "__main__":
