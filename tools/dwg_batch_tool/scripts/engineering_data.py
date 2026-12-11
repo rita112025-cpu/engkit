@@ -1,5 +1,4 @@
 """Shared evidence schema and streaming SQLite/CSV persistence."""
-import csv
 import functools
 import hashlib
 import json
@@ -7,6 +6,8 @@ import os
 import sqlite3
 from pathlib import Path
 from name_normalizer import normalize_name
+import engkit_bootstrap  # noqa: F401,E402  (engkit on sys.path during migration)
+from engkit.exporters import write_csv  # noqa: E402
 
 COMMON = 'source_file source_type source_location evidence_level'.split()
 SCHEMA = {
@@ -103,11 +104,7 @@ class Store:
 
     @staticmethod
     def _csv(path, rows, fields):
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open('w', newline='', encoding='utf-8-sig') as f:
-            w = csv.DictWriter(f, fields, extrasaction='ignore')
-            w.writeheader()
-            w.writerows(rows)
+        write_csv(path, rows, fields, make_parents=True)
 
 
 def parser_cli(kind):

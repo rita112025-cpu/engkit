@@ -5,7 +5,6 @@ Matching itself lives in scada_rules.py (single implementation). Outputs:
   object_hits.csv     one row per entity, keywords merged - 'SCADA|TRAY'
   scada_excluded.csv  audit list of hits classified excluded_noise (e.g. building 'System Panel')
 """
-import csv
 import sys
 from pathlib import Path
 
@@ -14,6 +13,8 @@ from common import load_config, resolve, log_error, this_run_targets
 from analyze_dxf import iter_layouts, xyz, mtext_plain, canonical_text
 import scada_rules
 from scada_rules import HIT_FIELDS, OBJECT_FIELDS, EXCLUDED
+import engkit_bootstrap  # noqa: F401,E402  (engkit on sys.path during migration)
+from engkit.compat import write_csv as _write  # noqa: E402
 
 import ezdxf
 
@@ -53,13 +54,6 @@ def search_doc(doc, rel, rules):
                     add("ATTRIB", canonical_text(a.dxf.get("layer", "")) or layer, block,
                         canonical_text(a.dxf.text), xyz(a.dxf.insert), a.dxf.get("handle", ""))
     return hits, excluded
-
-
-def _write(path, rows, fields):
-    with open(path, "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.DictWriter(f, fields, extrasaction="ignore")
-        w.writeheader()
-        w.writerows(rows)
 
 
 def run(cfg, log=None, progress=None, stop_event=None, files=None):

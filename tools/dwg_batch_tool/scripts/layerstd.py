@@ -34,6 +34,8 @@ from pathlib import Path
 import ezdxf
 
 from common import log_error
+import engkit_bootstrap  # noqa: F401,E402  (engkit on sys.path during migration)
+from engkit.exporters import write_csv as _write_csv  # noqa: E402
 
 STANDARD_FIELDS = ["kind", "pattern", "value", "color", "linetype", "lineweight", "plot",
                    "required", "description"]
@@ -407,13 +409,7 @@ def check_file(path, std):
 
 # ---------- output ----------
 def write_csv(path, fields, rows):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="", encoding="utf-8-sig") as fh:
-        writer = csv.DictWriter(fh, fields, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
-    return path
+    return _write_csv(path, rows, fields, make_parents=True)
 
 
 _CSS = """

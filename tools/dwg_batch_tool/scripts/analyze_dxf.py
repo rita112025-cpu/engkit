@@ -1,5 +1,4 @@
 """Parse DXF files under output/dxf into CSV + JSON."""
-import csv
 import json
 import re
 import sys
@@ -8,6 +7,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import load_config, resolve, log_error, this_run_targets
+import engkit_bootstrap  # noqa: F401,E402  (engkit on sys.path during migration)
+from engkit.compat import write_csv  # noqa: E402
 
 import ezdxf
 import scada_rules
@@ -137,13 +138,6 @@ def analyze(dxf_path, rel_name, doc=None):
                 block_count=len([b for b in doc.blocks if not b.name.startswith("*")]),
                 text_count=len(res["texts"]))
     return res, info
-
-
-def write_csv(path, rows, fields):
-    with open(path, "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.DictWriter(f, fields, extrasaction="ignore")
-        w.writeheader()
-        w.writerows(rows)
 
 
 def run(cfg, write_csv_files=True, write_json_files=True, log=None, progress=None, stop_event=None,
