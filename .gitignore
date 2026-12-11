@@ -1,0 +1,22 @@
+# 機敏／本機設定（CLAUDE.md 第 3 節：config.json 不進版控）
+config.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# 測試與型別檢查暫存
+.pytest_tmp/
+.pytest_cache/
+.mypy_cache/
+
+# 工具輸出／報表目錄
+output/
+reports/
+報表/
+crosscheck-report/

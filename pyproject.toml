@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "engkit"
+version = "0.1.0"
+description = "四個工程工具（dwg_batch_tool、MEP_tray、scada-rack-dynamo、revit-crosscheck）的共用核心與統一 CLI"
+readme = "README.md"
+requires-python = ">=3.10"
+# engkit 本身只用標準庫（CLAUDE.md 第 4 節紅線 5）；工具依賴放在下方 extras，版本範圍沿用原工具。
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mypy>=1.10"]
+dwg = ["ezdxf", "openpyxl>=3.1", "pandas>=2.2", "PyMuPDF>=1.24", "python-docx>=1.1"]
+scada = ["openpyxl>=3.1"]
+mep = ["ezdxf>=1.3,<2"]
+crosscheck = ["openpyxl>=3.0"]
+# 選用依賴：缺少時原工具走 SKIPPED_DEPENDENCY，不得改成必要
+ifc = ["ifcopenshell>=0.8"]
+pdf = ["pdfplumber>=0.11"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+engkit = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# 專案內暫存目錄（沿用 dwg_batch_tool 慣例）：%TEMP%\pytest-of-<user> 在部分機器會被鎖或無權限
+addopts = "--basetemp=.pytest_tmp -rs"
+
+[tool.mypy]
+# 型別檢查決策見 docs/DECISIONS.md D-01：src 以 --strict 檢查、零錯誤
+python_version = "3.10"
+strict = true
+files = ["src"]
