@@ -1,6 +1,6 @@
 # 遷移狀態
 
-最後更新：2026-12-11（Task S7）
+最後更新：2026-12-11（Task S8）
 
 ## 進度
 
@@ -14,7 +14,7 @@
 | S5 | validators | 完成（只切換 scada；dwg 無對應檢查，D-13） |
 | S6 | geometry；切換 MEP_tray | 完成：只盤點、不建模組、不切換（D-15） |
 | S7 | 統一 CLI | 完成（scada validate/report、dwg env-check、hash；D-16） |
-| S8 | revit-crosscheck 接入、終驗 | 未開始 |
+| S8 | revit-crosscheck 接入、終驗 | 完成（revit-crosscheck 不切換，D-17；終驗見 FINAL_REVIEW.md） |
 
 ## 對照表（原函式 → engkit API）
 
@@ -64,18 +64,18 @@
 - dwg 的 hashing／logs／config 切換尚未排入計畫的任何 Task，需決定排在哪一步。
 - errors.log 四欄位只在 dwg pipeline 使用（L-2）；是否統一其他呼叫點屬行為修正，待確認。
 - JSON 物件雜湊不收進 engkit（H-5）；JSON 寫出不收（E-7）。
-- HTML 樣板不統一（D-12）；revit-crosscheck CSV 在 S8 評估（E-3）。
+- HTML 樣板不統一（D-12）；revit-crosscheck CSV 不切換（E-3、D-17）。
 - `float()` 接受底線與全形數字（V-3），照原行為保留；若要收緊屬行為修正。
-- revit-crosscheck 輸入錯誤 exit 2，與 engkit CLI 的 3（環境缺失）不同，S7／S8 決定對應方式（V-6）。
+- revit-crosscheck 不接入 CLI（D-17），exit 2 照原行為，不需對應。
 - scada `DynamoSyncTest` 既有失敗（`.dyn` 內嵌程式未同步），不在 engkit 範圍。
 
 ## 測試基線
 
 | 套件 | 結果 |
 |---|---|
-| `pytest tests\engkit tests\parity` | 137 passed（engkit 102、parity 35） |
+| `pytest tests\engkit tests\parity` | 139 passed（engkit 102、parity 37） |
 | scada-rack-dynamo unittest | 85 ran，84 passed，1 failed（既有 DynamoSyncTest） |
 | dwg_batch_tool pytest（`tools/`） | 切換前後皆 521 passed、26 skipped（skip 皆為 accoreconsole 未設定）；engkit `.venv` 與原 venv（未安裝 engkit，經 bootstrap）結果相同 |
-| MEP_tray pytest | 821 passed、1 skipped（`tools/` 快照） |
-| revit-crosscheck pytest | 34 passed |
+| MEP_tray pytest | 821 passed、1 skipped、26 deselected（`tools/`；S8 重跑相同） |
+| revit-crosscheck pytest | 34 passed（`tools/`；S8 重跑相同）；CLI golden 2 組 |
 | `mypy --strict` | 零錯誤（10 個檔） |

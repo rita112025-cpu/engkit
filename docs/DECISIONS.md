@@ -26,7 +26,7 @@
 
 ## D-05 revit-crosscheck 待補清單（已定）
 - 原碼已在 `D:\github\revit-crosscheck`，盤點完成，不再整體標「待補」。
-- 仍待補：golden 快照（排在 S8）；exit code 2 與 engkit 0／1／3 契約的對應（見 TOOL_INVENTORY 6.4）。
+- 仍待補：golden 快照（排在 S8）；exit code 2 與 engkit 0／1／3 契約的對應（見 TOOL_INVENTORY 6.4）。S8 已結：golden 2 組，exit 2 照原行為（D-17）。
 
 ## D-06 契約不一致的處理方式（待確認）
 - TOOL_INVENTORY 第 6 節列出 10 項 CLAUDE.md 契約與原碼不一致之處。依「行為保持」原則，暫以**原碼實際行為**為準，CLAUDE.md 的描述視為待更正；每項在該模組的 Task 開始時寫入 `SEMANTIC_DIFFS.md` 並決定參數化方式。
@@ -78,3 +78,9 @@
 - engkit 自身錯誤：用法錯誤 2、找不到工具腳本 3。revit-crosscheck 的 exit 2（輸入錯誤）屬工具自身語意，接入時照原樣轉出，是否改成 1 或 3 於 S8 再定。
 - `engkit.exe` 需重新 `pip install -e .` 才會產生；在那之前用 `python -m engkit`。
 - 測試期間發現：dwg `config.example.json` 的 `output_dir` 指向 `D:/drawings/output`，env_check 失敗時 `log_error` 會寫到 repo 外。parity 測試改用暫存的 `config.json`，並已刪除測試誤建的 `D:\drawings\output`（只含測試寫入的 errors.log）。
+
+## D-17 revit-crosscheck 不切換、不接入統一 CLI（已定，S8）
+- `requires-python >=3.9`，依賴 engkit（3.10+）會提高其最低 Python 版本，屬行為變更。
+- 可重疊處都很小或語意不同：`report.write_csv` 用 `csv.writer` 與中文表頭（E-3）、`normalize_key` 可忽略連字號（V-2）、`parse_number` 以正規式擷取數字（不同於 `parse_finite`）、`load_config` 檢查必填鍵（不屬 config）。
+- 命令列是 `--model`／`--docs`（多份）／`--config`／`--out`，不符合 `engkit validate|report <tool> <input>` 的形狀；硬接需新增 CLI 形式。exit 2（設定或檔案錯誤）因此不需對應。
+- 以 golden（`tests/parity/golden/revit_crosscheck/`，從原 repo 產生）鎖定原行為，結束 D-05 的待補項。

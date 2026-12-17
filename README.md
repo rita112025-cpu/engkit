@@ -49,7 +49,9 @@ python -m venv .venv
 
 - 用法錯誤（未知子命令或工具、工具不支援該子命令）exit 2；找不到工具腳本 exit 3（可用環境變數 `ENGKIT_TOOLS_DIR` 指定工具資料夾）。
 - `hash` 每行輸出 `<sha256>  <路徑>`；無法讀取的檔案在 stderr 印 `[錯誤] 無法讀取 <路徑>: <例外>`。
-- MEP_tray 與 revit-crosscheck 尚未接入 CLI（revit-crosscheck 在 S8 決定）。
+- MEP_tray 沒有 CLI；revit-crosscheck 的命令列形狀不同且要求 Python 3.9，不接入（決策 D-17），照原方式 `python -m revit_crosscheck ...` 執行。
+
+終驗結果、遷移總表與第 5 支工具接入 SOP 見 [docs/FINAL_REVIEW.md](docs/FINAL_REVIEW.md)。
 
 ## 目錄
 
