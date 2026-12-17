@@ -21,6 +21,9 @@ crosscheck = ["openpyxl>=3.0"]
 ifc = ["ifcopenshell>=0.8"]
 pdf = ["pdfplumber>=0.11"]
 
+[project.scripts]
+engkit = "engkit.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
