@@ -10,7 +10,6 @@ import hashlib
 import json
 import re
 import shutil
-import sys
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -105,5 +104,4 @@ def test_pipeline_matches_golden(case: str, tmp_path: Path, inputs_dir: Path,
         "payload": json.loads(_clean(json.dumps(payload, ensure_ascii=False), rep)),
         "stderr": [_clean(line, rep) for line in result.stderr],
         "files": files,
-        "python": f"{sys.version_info.major}.{sys.version_info.minor}",
     })
