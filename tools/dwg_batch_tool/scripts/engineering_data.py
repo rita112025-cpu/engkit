@@ -1,6 +1,5 @@
 """Shared evidence schema and streaming SQLite/CSV persistence."""
 import functools
-import hashlib
 import json
 import os
 import sqlite3
@@ -8,6 +7,7 @@ from pathlib import Path
 from name_normalizer import normalize_name
 import engkit_bootstrap  # noqa: F401,E402  (engkit on sys.path during migration)
 from engkit.exporters import write_csv  # noqa: E402
+from engkit.hashing import sha256_file  # noqa: E402
 
 COMMON = 'source_file source_type source_location evidence_level'.split()
 SCHEMA = {
@@ -24,11 +24,7 @@ SCHEMA = {k: COMMON + v.split() for k, v in SCHEMA.items()}
 
 
 def digest(path):
-    h = hashlib.sha256()
-    with open(path, 'rb') as f:
-        for chunk in iter(lambda: f.read(1024 * 1024), b''):
-            h.update(chunk)
-    return h.hexdigest()
+    return sha256_file(path)
 
 
 @functools.lru_cache(maxsize=1024)

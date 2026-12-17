@@ -8,7 +8,6 @@ Verified behaviour (AutoCAD 2027 accoreconsole):
     ASCII temp name and Python renames it to the final (possibly Chinese) path afterwards.
   * SAVEAS -> DXF -> <Enter> (16 decimals) -> path ; version follows the current format (2018).
 """
-import hashlib
 import os
 import errno
 import shutil
@@ -22,16 +21,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import load_config, resolve, log_error, decode_console
 import engkit_bootstrap  # noqa: F401,E402  (engkit on sys.path during migration)
 from engkit.compat import _script_safe, _short_path, safe_tmpdir  # noqa: E402,F401
+from engkit import hashing as _hashing  # noqa: E402
 
 import ezdxf
 
 
 def sha256(p, n=1 << 20):
-    h = hashlib.sha256()
-    with open(p, "rb") as f:
-        while chunk := f.read(n):
-            h.update(chunk)
-    return h.hexdigest()
+    return _hashing.sha256_file(p, chunk_size=n)
 
 
 def copy_hashed(src, dest, n=1 << 20):
@@ -41,18 +37,7 @@ def copy_hashed(src, dest, n=1 << 20):
     do not have to scan the source twice before processing starts. A failed
     copy removes the partial destination.
     """
-    dest = Path(dest)
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    digest = hashlib.sha256()
-    try:
-        with open(src, "rb") as src_fh, open(dest, "wb") as dest_fh:
-            while chunk := src_fh.read(n):
-                digest.update(chunk)
-                dest_fh.write(chunk)
-    except OSError:
-        dest.unlink(missing_ok=True)
-        raise
-    return digest.hexdigest()
+    return _hashing.copy_hashed(src, dest, chunk_size=n)
 
 
 def validate_dxf(path):
