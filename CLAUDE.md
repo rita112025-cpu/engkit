@@ -23,7 +23,7 @@ engkit/
     hashing.py       # SHA-256、轉檔前後完整性比對、檔案索引紀錄
     logs.py          # errors.log 統一格式（file/stage/exception/message）、stdout/stderr 捕捉
     exporters.py     # CSV/JSON/HTML 報表輸出（含空資料仍寫表頭、覆寫失敗保留舊版）
-    geometry.py      # 座標工具：正交對齊、偏移旋轉、單位不換算原則
+    geometry.py      # 不建立（D-15）：四工具無共用幾何運算，幾何留在各工具
     validators.py    # 資料驗證：缺欄、重複 key、非有限數值、exit code 語意
     cli.py           # 統一 CLI（argparse 子命令）
     compat.py        # 舊工具相容層：舊函式名轉發新實作（遷移期）
@@ -45,7 +45,7 @@ engkit/
 - `hashing.py`：SHA-256 計算與「轉檔前後比對」流程；檔案索引含 SHA-256 與 UTC 時間；**來源檔唯讀承諾**：任何 engkit API 不得開啟來源檔寫入。
 - `logs.py`：`errors.log` 欄位固定 file、stage、exception type、message；單一項目失敗記錄後繼續批次；GUI/CLI 分別由呼叫端決定呈現。
 - `exporters.py`：CSV 逐列寫、標準 CSV 無資料仍輸出表頭；覆寫單一檔案失敗時保留舊版。Excel 需要 openpyxl，缺少時仍產生其他輸出，**訊息由各工具沿用原行為**：scada-rack-dynamo 的 `report_racks.py` 印「保留舊檔：未安裝 openpyxl（不會自動安裝）」，dwg_batch_tool 記 `SKIPPED_DEPENDENCY`（2026-12-11 決策 D-11）。HTML 各工具版型不同，不統一樣板（SEMANTIC_DIFFS E-5）。
-- `geometry.py`：偏移（模型內部座標方向 mm）、逆時針旋轉（以中心）、正交路徑段工具；**不做單位換算、不從名稱猜數值**。
+- `geometry.py`：**不建立**（2026-12-17 決策 D-15）。MEP_tray 的盒運算只有 MEP 使用，且搬出會讓 manifest `engine.code_sha256` 漏算影響結果的程式；scada 的偏移／旋轉直接呼叫 Revit API、只在 Dynamo 執行。幾何留在各工具；原則仍是**不做單位換算、不從名稱猜數值**（各工具自身的公尺↔mm、mm↔英尺換算維持原狀）。
 - `validators.py`：缺欄/缺編號/重複編號/非有限數字為「錯誤」（exit 1）；備註待確認、關鍵字未命中、找不到模型為「警告」（不影響 exit）；對應 scada-rack-dynamo `validate_racks.py` 的分類。
 - `cli.py`：`engkit validate <tool> <input>`、`engkit report <tool> <input> [--out DIR]`、`engkit hash <files...>`、`engkit env-check <tool>`；每個子命令 exit code 語意：0 成功、1 資料錯誤、3 環境缺失。
 
@@ -56,7 +56,7 @@ engkit/
 3. **固定語意詞彙**（dwg_batch_tool）：`match_basis` 八類、`compliance_status` 四態、`evidence_level`、`SKIPPED_DEPENDENCY`、`OCR_REQUIRED`、`MATCH_UNCERTAIN` 等，engkit 不得新增同義狀態值或改寫字串。
 4. **單位與推論**：尺寸單位沿用來源（mm / IFC 專案單位）；不換算、不推測、不合成句子冒充原文。
 5. **依賴策略**：核心依賴只有標準庫 + `ezdxf` / `openpyxl` / `pandas` / `PyMuPDF` / `python-docx` 等既有套件；選用依賴（`ifcopenshell`、`pdfplumber`）保持選用，缺套件走 `SKIPPED_DEPENDENCY` 而非崩潰；engkit 本身不新增第三方依賴。
-6. 不使用 ODA、COM/ActiveX、外部 API、OCR。
+6. 不使用 ODA、COM/ActiveX、外部 API、OCR（適用四個工具，含 MEP_tray；決策 D-14）。MEP_tray 既有的 ODA File Converter 轉 DWG 留在原工具、不進 engkit。
 
 ## 5. 開發指令
 

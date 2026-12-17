@@ -1,6 +1,6 @@
 # 遷移狀態
 
-最後更新：2026-12-11（Task S5）
+最後更新：2026-12-11（Task S6）
 
 ## 進度
 
@@ -12,7 +12,7 @@
 | S3 | paths；切換 dwg_batch_tool 非 GUI 路徑 | 完成 |
 | S4 | exporters | 完成（HTML 樣板不統一，D-12） |
 | S5 | validators | 完成（只切換 scada；dwg 無對應檢查，D-13） |
-| S6 | geometry；切換 MEP_tray | 未開始 |
+| S6 | geometry；切換 MEP_tray | 完成：只盤點、不建模組、不切換（D-15） |
 | S7 | 統一 CLI | 未開始 |
 | S8 | revit-crosscheck 接入、終驗 | 未開始 |
 
@@ -39,7 +39,9 @@
 | scada-rack-dynamo | `validate_racks._finite` | `engkit.validators.parse_finite`（compat 別名 `_finite`） | 已切換 |
 | scada-rack-dynamo | 編號重複鍵 `.casefold()`、`main` 計數與 exit code | `duplicate_key`、`count_levels`、`exit_code` | 已切換 |
 | dwg_batch_tool | `layerstd` 嚴重度、`cross_reference`／`analyze_excel` 狀態值 | — | 不切換（V-4、V-5，D-13） |
-| revit-crosscheck、MEP_tray | 差異種類、`Finding.status` | — | 只盤點（V-6；S6、S8 再評估） |
+| revit-crosscheck、MEP_tray | 差異種類、`Finding.status` | — | 只盤點（V-6；MEP 於 S6 確認不切換，revit-crosscheck 於 S8 再評估） |
+| MEP_tray | `geometry.Box`、`segment_box`、`dist`、`nearest_points`；`export_revit.coordinate_system` 的 Rz 軸向量；`router` 正交路徑 | — | 不切換（G-1～G-3，D-15） |
+| scada-rack-dynamo | `scada_racks.plan_group` 並排、偏移、`create_rack` 旋轉 | — | 不切換（G-4，D-15） |
 | scada-rack-dynamo | `report_racks.replace_atomically` | `engkit.exporters.replace_atomically` | 已切換 |
 | dwg_batch_tool | `convert_single.sha256` | `engkit.hashing.sha256_file` | API 已有，未切換（待排） |
 | dwg_batch_tool | `convert_single.copy_hashed` | `engkit.hashing.copy_hashed` | API 已有，未切換（待排） |
@@ -54,7 +56,7 @@
 
 ## 語意差異決策
 
-見 [SEMANTIC_DIFFS.md](SEMANTIC_DIFFS.md)：S2 共 H-1～H-6、L-1～L-6、C-1～C-7；S3 共 P-1～P-8；S4 共 E-1～E-7；S5 共 V-1～V-6。
+見 [SEMANTIC_DIFFS.md](SEMANTIC_DIFFS.md)：S2 共 H-1～H-6、L-1～L-6、C-1～C-7；S3 共 P-1～P-8；S4 共 E-1～E-7；S5 共 V-1～V-6；S6 共 G-1～G-5。
 
 ## 遺留項
 

@@ -61,3 +61,13 @@
 ## D-13 S5 只切換 scada，dwg 資料檢查不切換（已定，S5）
 - 計畫 S5 要求切換「dwg 的 BOQ／CAD 資料檢查呼叫點」；盤點後 dwg 沒有「錯誤 exit 1／警告不影響 exit」的驗證器：`layerstd` 嚴重度不影響 exit，`cross_reference`、`analyze_excel` 的狀態值是證據分類。硬套 engkit 會改寫語意或固定詞彙，故不切換（SEMANTIC_DIFFS V-4、V-5）。
 - dwg 固定詞彙在 engkit 中沒有任何同義值；engkit 測試只斷言 scada 詞彙逐字保留。
+
+## D-14 ODA 紅線適用 MEP_tray（已定，2026-12-17 使用者確認）
+- CLAUDE.md 第 4 節第 6 條「不使用 ODA」適用四個工具，含 MEP_tray。
+- MEP_tray `export_dxf.find_oda`／`to_dwg`（偵測到 ODA File Converter 才轉 DWG）是原工具既有行為，留在原工具、不進 engkit；engkit 不得引用或包裝。
+
+## D-15 S6 不建立 engkit.geometry、不切換任何工具（已定，2026-12-17 使用者確認）
+- 盤點結果：四工具間沒有共用的幾何運算（SEMANTIC_DIFFS G-1～G-5）。
+- MEP_tray 的幾何只有自己使用；搬到 engkit 會讓 `engine.code_sha256` 漏算影響結果的程式（G-2）。
+- scada `scada_racks.py` 的偏移／旋轉是 Revit API 呼叫，只在 Dynamo 執行，切換會新增執行期依賴（G-4）。
+- 計畫 S6 的三個 commit（geometry 模組、MEP 切換、scada 切換）都不執行；S6 只留文件。

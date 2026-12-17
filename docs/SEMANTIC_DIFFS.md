@@ -72,3 +72,13 @@
 | V-4 | dwg `layerstd` 嚴重度 | 英文 `error`／`warning`，只寫進報表，**不影響 exit code** | 不切換；`count_levels`／`exit_code` 以 `error_level` 參數支援其他詞彙，但 dwg 呼叫點沒有 exit 語意可對應 |
 | V-5 | dwg 狀態詞彙 | `cross_reference.RESULTS`（八類）、`COMPLIANCE_STATUSES`（四態）、`analyze_excel.compare` 的 `MATCH_UNCERTAIN`／`ADDED`／`REMOVED`／`*_CHANGED`／`UNCHANGED`，皆為證據分類而非驗證錯誤 | 不併入 engkit、不改寫字串（CLAUDE.md 紅線 3） |
 | V-6 | 其他工具 | revit-crosscheck：任何差異 exit 1、輸入錯誤 exit 2；MEP_tray `Finding.status` 為 `CLASH`／`FAIL`／`UNVERIFIED`／`PASS`（含中文標籤） | 只盤點；MEP 在 S6、revit-crosscheck 在 S8 再評估 |
+
+## S6：geometry
+
+| # | 項目 | 現況 | engkit 決策 |
+|---|---|---|---|
+| G-1 | MEP_tray 盒運算 | `geometry.py`：`Box`（frozen dataclass；`inflate`、`intersects` 嚴格不等式、`gap`、`center`）、`segment_box`（依段方向決定截面）、`dist`、`nearest_points`；單位**公尺**；只有 MEP 內部（clash、router、export_dxf、model、webui）使用 | 不搬（D-15） |
+| G-2 | MEP_tray 結果指紋 | `versioning.code_sha256` 雜湊套件內所有影響結果的 `.py`（排除清單外一律納入，fail-safe）；`geometry.py` 在內。幾何搬到 engkit 後，engkit 的修改不會改變指紋，`engine_changed` 揭露會漏報 | 不搬即維持指紋語意；若日後要搬，須同時把 engkit 檔案納入雜湊（行為修正，獨立 Task） |
+| G-3 | MEP_tray 座標系 | `export_revit.coordinate_system`：basis 座標 = origin + Rz(θ)·模型點（mm，逆時針為正），以 `+ 0.0` 消除 -0.0；`supports` 以 `(-sinθ, cosθ)` 求法向 | 不搬；唯一的使用者是 MEP 本身 |
+| G-4 | scada 擺放 | `scada_racks.plan_group`：同房間並排 `x + k*(w + 200mm)`、無房間時沿 X 由原點排列（間距 1000mm）、偏移以 `XYZ.Add`、旋轉以 Revit `RotateElement`（以中心、逆時針）；尺寸乘 `MM = 1/304.8` 轉 Revit 內部英尺；只在 Revit/Dynamo 執行，原始碼內嵌於 `.dyn` | 不切換：Dynamo 端沒有 engkit，切換會新增執行期依賴且無法在本機測試；`report_racks.expected_room` 只輸出房間文字、不算座標 |
+| G-5 | 單位 | MEP 公尺計算、DXF 輸出 ×1000；scada mm → 英尺 | 各工具自身換算維持；engkit 不提供換算 |
