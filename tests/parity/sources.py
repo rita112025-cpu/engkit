@@ -1,7 +1,10 @@
 """原工具原始碼位置解析（parity 測試唯讀使用）。
 
-解析順序：環境變數 ``ENGKIT_SRC_<TOOL>`` → ``tools/<tool>/`` → 同層原 repo（過渡期，見 docs/DECISIONS.md D-02）。
-都找不到時回傳 None，由測試 skip 並註明原因，不猜測其他位置。
+解析規則：
+- 有設環境變數 ``ENGKIT_SRC_<TOOL>`` 時**只**用它（用來從原 repo 產生 golden）；路徑不存在就拋錯，
+  不默默改用 ``tools/``，否則會拿切換後的版本當基準。
+- 沒設時用 ``tools/<tool>/``；不存在回傳 None，由測試 skip 並註明原因。
+同層原 repo 的過渡期退回已移除（D-02 過渡期結束，見 docs/DECISIONS.md D-19）。
 """
 from __future__ import annotations
 
@@ -10,27 +13,22 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
-# tools/ 下的目錄名 → 過渡期同層原 repo 的相對位置（相對於 engkit 的上一層）
-SIBLING_SOURCES: dict[str, str] = {
-    "scada_rack_dynamo": "dynamo-main/SCADA機櫃",
-    "dwg_batch_tool": "dwg_batch_tool",
-    "mep_tray": "MEP_tray",
-    "revit_crosscheck": "revit-crosscheck",
-}
-
 
 def tool_source(tool: str) -> Path | None:
     """回傳工具原始碼目錄，找不到時回傳 None。
 
     Args:
         tool: tools/ 下的目錄名（如 ``scada_rack_dynamo``）。
+
+    Raises:
+        FileNotFoundError: 設了 ``ENGKIT_SRC_<TOOL>`` 但該路徑不是資料夾。
     """
-    env = os.environ.get("ENGKIT_SRC_" + tool.upper())
-    candidates = [Path(env)] if env else []
-    candidates.append(REPO_ROOT / "tools" / tool)
-    if tool in SIBLING_SOURCES:
-        candidates.append(REPO_ROOT.parent / SIBLING_SOURCES[tool])
-    for c in candidates:
-        if c.is_dir():
-            return c
-    return None
+    env_name = "ENGKIT_SRC_" + tool.upper()
+    env = os.environ.get(env_name)
+    if env:
+        path = Path(env)
+        if not path.is_dir():
+            raise FileNotFoundError(f"{env_name} 指向的資料夾不存在：{env}")
+        return path
+    local = REPO_ROOT / "tools" / tool
+    return local if local.is_dir() else None
