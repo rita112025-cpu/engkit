@@ -35,6 +35,22 @@ python -m venv .venv
 - 更新 golden 快照：`.venv\Scripts\python -m pytest tests\parity --update-golden`（只在確認新輸出正確時執行）。
 - parity 測試找原工具的順序：環境變數 `ENGKIT_SRC_<TOOL>` → `tools/<tool>/` → 同層原 repo（過渡期，見 DECISIONS D-02）。
 
+## 統一 CLI
+
+`engkit` 指令需要重新執行一次 `pip install -e .`，才會產生 `.venv\Scripts\engkit.exe`；在那之前可用 `python -m engkit`。
+`validate`、`report`、`env-check` 會以同一個 Python 直譯器執行工具原本的腳本，輸出與 exit code 原樣轉出；原入口都還能用。
+
+| engkit 指令 | 等同原入口 | exit code |
+|---|---|---|
+| `engkit validate scada-racks <csv>` | `python tools\scada_rack_dynamo\validate_racks.py <csv>` | 0 無錯誤（可有警告）、1 有錯誤或無法讀取 |
+| `engkit report scada-racks <csv> [--out DIR] [--force]` | `python tools\scada_rack_dynamo\report_racks.py <csv> [--out DIR] [--force]` | 0 兩個報表都更新；1 資料有錯（含 `--force`）或任一報表失敗 |
+| `engkit env-check dwg-batch-tool` | `python tools\dwg_batch_tool\scripts\env_check.py` | 0 環境完整、3 缺 accoreconsole／ezdxf／pip |
+| `engkit hash <檔案...>` | （engkit 新增，唯讀） | 0 全部成功、1 有檔案無法讀取（其他檔案照常輸出） |
+
+- 用法錯誤（未知子命令或工具、工具不支援該子命令）exit 2；找不到工具腳本 exit 3（可用環境變數 `ENGKIT_TOOLS_DIR` 指定工具資料夾）。
+- `hash` 每行輸出 `<sha256>  <路徑>`；無法讀取的檔案在 stderr 印 `[錯誤] 無法讀取 <路徑>: <例外>`。
+- MEP_tray 與 revit-crosscheck 尚未接入 CLI（revit-crosscheck 在 S8 決定）。
+
 ## 目錄
 
 ```

@@ -71,3 +71,10 @@
 - MEP_tray 的幾何只有自己使用；搬到 engkit 會讓 `engine.code_sha256` 漏算影響結果的程式（G-2）。
 - scada `scada_racks.py` 的偏移／旋轉是 Revit API 呼叫，只在 Dynamo 執行，切換會新增執行期依賴（G-4）。
 - 計畫 S6 的三個 commit（geometry 模組、MEP 切換、scada 切換）都不執行；S6 只留文件。
+
+## D-16 統一 CLI 轉發工具原腳本並回傳其 exit code（已定，S7）
+- `validate`／`report`／`env-check` 以子行程執行工具原腳本，輸出與 exit code 原樣轉出；parity 測試（`tests/parity/test_cli_forwarding.py`）逐行比對直接執行與經 CLI 執行的結果。
+- 原入口全部保留、行為不變；計畫 S7 第 3 步「原入口轉發 engkit」改為反方向（engkit 轉發原入口），因為原入口已經是工具行為的定義，反向轉發才不會改動工具。
+- engkit 自身錯誤：用法錯誤 2、找不到工具腳本 3。revit-crosscheck 的 exit 2（輸入錯誤）屬工具自身語意，接入時照原樣轉出，是否改成 1 或 3 於 S8 再定。
+- `engkit.exe` 需重新 `pip install -e .` 才會產生；在那之前用 `python -m engkit`。
+- 測試期間發現：dwg `config.example.json` 的 `output_dir` 指向 `D:/drawings/output`，env_check 失敗時 `log_error` 會寫到 repo 外。parity 測試改用暫存的 `config.json`，並已刪除測試誤建的 `D:\drawings\output`（只含測試寫入的 errors.log）。

@@ -69,6 +69,7 @@ tests/        pytest；tests/fixtures/sample.dwg 為本工具用 accoreconsole �
 ```
 .venv\Scripts\python scripts\env_check.py      # 寫入 environment_check.txt
 ```
+也可從 engkit 執行：`engkit env-check dwg-batch-tool`（輸出、`environment_check.txt` 與 exit code 3 相同）。
 
 ## 桌面 UI
 ```

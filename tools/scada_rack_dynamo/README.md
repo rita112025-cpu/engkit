@@ -67,6 +67,8 @@ SB13、第二期各站、機廠行政大樓與 TSS 沒有含房間的建築模�
 ```
 python validate_racks.py
 ```
+也可從 engkit 執行：`engkit validate scada-racks <csv>`（輸出與 exit code 相同）。
+
 列出 [錯誤]（缺欄、缺編號、編號重複、尺寸或偏移不是有限數字、同群組建築模型不一致等）與 [警告]（備註「待確認」、房間關鍵字在快取中沒命中、找不到建築模型）。有錯誤時 exit code = 1。
 
 單元測試：
@@ -82,7 +84,7 @@ python report_racks.py
 
 輸出 `報表\SCADA_設備清冊.xlsx` 與 `報表\SCADA_儀表板.html`，包含設備清冊、各站統計、檢查結果及依房間快取推算的預計房間。預計房間不是本次 Revit 實跑結果，實際定位以 `SCADA_定位來源` 為準。
 
-Excel 輸出需要環境中已有 `openpyxl`，程式不會自動安裝；缺少時仍產生 HTML，並回傳失敗狀態。可用 `--out <資料夾>` 指定輸出位置。CSV 有錯誤時預設停止輸出；`--force` 可產生標示「資料有錯誤」的報表，但退出碼仍為 1。覆寫單一檔案失敗時保留該檔舊版。
+Excel 輸出需要環境中已有 `openpyxl`，程式不會自動安裝；缺少時仍產生 HTML，並回傳失敗狀態。可用 `--out <資料夾>` 指定輸出位置。也可從 engkit 執行：`engkit report scada-racks <csv> [--out DIR] [--force]`。CSV 有錯誤時預設停止輸出；`--force` 可產生標示「資料有錯誤」的報表，但退出碼仍為 1。覆寫單一檔案失敗時保留該檔舊版。
 
 ## 18 組 RVT／NWC 重跑與驗收
 

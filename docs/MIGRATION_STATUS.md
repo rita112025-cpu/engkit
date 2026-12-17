@@ -1,6 +1,6 @@
 # 遷移狀態
 
-最後更新：2026-12-11（Task S6）
+最後更新：2026-12-11（Task S7）
 
 ## 進度
 
@@ -13,7 +13,7 @@
 | S4 | exporters | 完成（HTML 樣板不統一，D-12） |
 | S5 | validators | 完成（只切換 scada；dwg 無對應檢查，D-13） |
 | S6 | geometry；切換 MEP_tray | 完成：只盤點、不建模組、不切換（D-15） |
-| S7 | 統一 CLI | 未開始 |
+| S7 | 統一 CLI | 完成（scada validate/report、dwg env-check、hash；D-16） |
 | S8 | revit-crosscheck 接入、終驗 | 未開始 |
 
 ## 對照表（原函式 → engkit API）
@@ -56,7 +56,7 @@
 
 ## 語意差異決策
 
-見 [SEMANTIC_DIFFS.md](SEMANTIC_DIFFS.md)：S2 共 H-1～H-6、L-1～L-6、C-1～C-7；S3 共 P-1～P-8；S4 共 E-1～E-7；S5 共 V-1～V-6；S6 共 G-1～G-5。
+見 [SEMANTIC_DIFFS.md](SEMANTIC_DIFFS.md)：S2 共 H-1～H-6、L-1～L-6、C-1～C-7；S3 共 P-1～P-8；S4 共 E-1～E-7；S5 共 V-1～V-6；S6 共 G-1～G-5；S7 共 CLI-1～CLI-4。
 
 ## 遺留項
 
@@ -73,9 +73,9 @@
 
 | 套件 | 結果 |
 |---|---|
-| `pytest tests\engkit tests\parity` | 111 passed（engkit 89、parity 22） |
+| `pytest tests\engkit tests\parity` | 137 passed（engkit 102、parity 35） |
 | scada-rack-dynamo unittest | 85 ran，84 passed，1 failed（既有 DynamoSyncTest） |
 | dwg_batch_tool pytest（`tools/`） | 切換前後皆 521 passed、26 skipped（skip 皆為 accoreconsole 未設定）；engkit `.venv` 與原 venv（未安裝 engkit，經 bootstrap）結果相同 |
 | MEP_tray pytest | 821 passed、1 skipped（`tools/` 快照） |
 | revit-crosscheck pytest | 34 passed |
-| `mypy --strict` | 零錯誤（8 個檔） |
+| `mypy --strict` | 零錯誤（10 個檔） |

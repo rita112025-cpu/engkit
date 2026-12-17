@@ -82,3 +82,12 @@
 | G-3 | MEP_tray 座標系 | `export_revit.coordinate_system`：basis 座標 = origin + Rz(θ)·模型點（mm，逆時針為正），以 `+ 0.0` 消除 -0.0；`supports` 以 `(-sinθ, cosθ)` 求法向 | 不搬；唯一的使用者是 MEP 本身 |
 | G-4 | scada 擺放 | `scada_racks.plan_group`：同房間並排 `x + k*(w + 200mm)`、無房間時沿 X 由原點排列（間距 1000mm）、偏移以 `XYZ.Add`、旋轉以 Revit `RotateElement`（以中心、逆時針）；尺寸乘 `MM = 1/304.8` 轉 Revit 內部英尺；只在 Revit/Dynamo 執行，原始碼內嵌於 `.dyn` | 不切換：Dynamo 端沒有 engkit，切換會新增執行期依賴且無法在本機測試；`report_racks.expected_room` 只輸出房間文字、不算座標 |
 | G-5 | 單位 | MEP 公尺計算、DXF 輸出 ×1000；scada mm → 英尺 | 各工具自身換算維持；engkit 不提供換算 |
+
+## S7：統一 CLI
+
+| # | 項目 | 現況 | engkit 決策 |
+|---|---|---|---|
+| CLI-1 | 子命令實作方式 | 各工具各有入口腳本，且在 import 時就改 `sys.path`、重設 stdout 編碼 | `engkit.cli` 以子行程（`sys.executable`）執行原腳本，stdout／stderr／exit code 原樣轉出；不 import 工具模組，也不碰凍結模組 |
+| CLI-2 | exit code | scada validate／report：0／1；dwg env_check：0／3；revit-crosscheck：0／1／2（2＝輸入錯誤） | 轉發子命令回傳工具自身 exit code（D-16）；engkit 自身的用法錯誤用 2（argparse 慣例），找不到工具腳本用 3 |
+| CLI-3 | 子命令覆蓋 | scada 無環境檢查；dwg 的轉檔／分析由 GUI 與 `run.bat` 驅動，沒有單一輸入檔的驗證或報表入口；MEP_tray 無 CLI | 只接 `validate`／`report scada-racks` 與 `env-check dwg-batch-tool`；其餘組合 exit 2 並列出支援的子命令。revit-crosscheck 於 S8 決定 |
+| CLI-4 | `hash` | 各工具沒有獨立的雜湊指令（dwg 在轉檔流程內做前後比對） | engkit 新增：`<sha256>  <路徑>`（同 sha256sum 格式），唯讀開檔；無法讀取的檔案印到 stderr 並繼續，最後 exit 1 |
