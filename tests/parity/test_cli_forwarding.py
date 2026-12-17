@@ -71,7 +71,7 @@ def test_env_check_matches_direct_script(tmp_path: Path) -> None:
     tool = tmp_path / "tools" / "dwg_batch_tool"
     shutil.copytree(TOOLS / "dwg_batch_tool" / "scripts", tool / "scripts",
                     ignore=shutil.ignore_patterns("__pycache__"))
-    # 範本的 output_dir 指向 D:/drawings/output；改用暫存設定，env_check 失敗時的 errors.log 才會留在暫存區
+    # 範本的 output_dir 是工具根目錄下的 output（D-18）；改用暫存設定，env_check 失敗時的 errors.log 才會留在暫存區
     config = json.loads((TOOLS / "dwg_batch_tool" / "config.example.json").read_text(encoding="utf-8"))
     config.update(input_dir=str(tmp_path / "in"), output_dir=str(tmp_path / "out"))
     (tool / "config.json").write_text(json.dumps(config, ensure_ascii=False), encoding="utf-8")
