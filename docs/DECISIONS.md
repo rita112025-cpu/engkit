@@ -84,3 +84,8 @@
 - 可重疊處都很小或語意不同：`report.write_csv` 用 `csv.writer` 與中文表頭（E-3）、`normalize_key` 可忽略連字號（V-2）、`parse_number` 以正規式擷取數字（不同於 `parse_finite`）、`load_config` 檢查必填鍵（不屬 config）。
 - 命令列是 `--model`／`--docs`（多份）／`--config`／`--out`，不符合 `engkit validate|report <tool> <input>` 的形狀；硬接需新增 CLI 形式。exit 2（設定或檔案錯誤）因此不需對應。
 - 以 golden（`tests/parity/golden/revit_crosscheck/`，從原 repo 產生）鎖定原行為，結束 D-05 的待補項。
+
+## D-18 dwg 範本的 output_dir 改為相對路徑（已定，2026-12-17 使用者要求）
+- `tools/dwg_batch_tool/config.example.json` 的 `output_dir` 由 `D:/drawings/output` 改為 `output`，解析為 `tools/dwg_batch_tool/output`（工具 `.gitignore` 已排除 `output/`）。
+- 原因：沒有 `config.json` 時，env_check 失敗、GUI 與批次輸出都會寫到 repo 外（S7 曾因此在測試中誤建 `D:\drawings\output`）。
+- 這是行為修正，以獨立的 `fix(dwg-batch-tool)` commit 提交，不與搬移混在一起。`input_dir` 只讀，維持 `D:/drawings/input`。已有 `config.json` 的電腦不受影響。

@@ -40,7 +40,7 @@ engkit/
 
 ## 3. engkit 模組行為契約（搬移自四工具的既有行為，數值與語意逐字保留）
 
-- `config.py`：`config.json` 不進版本控制；範本 `config.example.json` 的預設（空字串路徑、`input_dir`/`output_dir`）照舊；找不到必填路徑時以明確錯誤停止，不自動猜測（對應 dwg_batch_tool 的 `env_check` exit 3 語意）。
+- `config.py`：`config.json` 不進版本控制；範本 `config.example.json` 的預設（空字串路徑、`input_dir`）照舊，`output_dir` 自 D-18 起為相對路徑 `output`（工具根目錄下、已 gitignore）；找不到必填路徑時以明確錯誤停止，不自動猜測（對應 dwg_batch_tool 的 `env_check` exit 3 語意）。
 - `paths.py`：相對路徑以專案根為基準；輸出目錄位於輸入目錄內時自動排除輸出樹；中文與空白路徑的 ASCII 暫存檔名策略（優先 `output\logs\tmp`，其次 8.3 短路徑、`%TEMP%`、`C:\Users\Public`）；長路徑、鎖定、無寫入權限的錯誤可追蹤（處理存在、真實案例未測的事實保留）。
 - `hashing.py`：SHA-256 計算與「轉檔前後比對」流程；檔案索引含 SHA-256 與 UTC 時間；**來源檔唯讀承諾**：任何 engkit API 不得開啟來源檔寫入。
 - `logs.py`：`errors.log` 欄位固定 file、stage、exception type、message；單一項目失敗記錄後繼續批次；GUI/CLI 分別由呼叫端決定呈現。

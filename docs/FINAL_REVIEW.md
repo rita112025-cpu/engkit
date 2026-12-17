@@ -80,7 +80,7 @@ dwg_batch_tool 在 S3、S4 也用原 venv（沒裝 engkit，經 `engkit_bootstra
 4. `tests/parity/sources.py` 仍會退回同層的原 repo（D-02 過渡期）。
 5. dwg pipeline 的 golden 含 `python` 欄位，換 Python 版本時要重新產生。
 6. scada DynamoSyncTest 的既有失敗不在 engkit 範圍。另外，`.dyn` 只要重新貼入內嵌程式，就要同步 `scada_racks.py`。
-7. dwg `config.example.json` 的 `output_dir` 指向 `D:/drawings/output`：直接執行 `env_check.py` 失敗時，會寫到 repo 外（S7 已讓測試改用暫存設定）。
+7. ~~dwg `config.example.json` 的 `output_dir` 指向 `D:/drawings/output`~~：2026-12-17 改為相對路徑 `output`（D-18，`fix(dwg-batch-tool)`）。
 8. commit 前綴有 `dwg-batch-tool` 和 `dwg_batch_tool` 兩種寫法、`scada-rack-dynamo` 和 `scada_rack_dynamo` 兩種寫法；歷史不改寫，之後統一用連字號。
 9. `engkit.exe` 要重新執行 `pip install -e .` 才會產生。
 
