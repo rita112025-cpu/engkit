@@ -43,14 +43,15 @@
 | MEP_tray | `geometry.Box`、`segment_box`、`dist`、`nearest_points`；`export_revit.coordinate_system` 的 Rz 軸向量；`router` 正交路徑 | — | 不切換（G-1～G-3，D-15） |
 | scada-rack-dynamo | `scada_racks.plan_group` 並排、偏移、`create_rack` 旋轉 | — | 不切換（G-4，D-15） |
 | scada-rack-dynamo | `report_racks.replace_atomically` | `engkit.exporters.replace_atomically` | 已切換 |
-| dwg_batch_tool | `convert_single.sha256` | `engkit.hashing.sha256_file` | API 已有，未切換（待排） |
-| dwg_batch_tool | `convert_single.copy_hashed` | `engkit.hashing.copy_hashed` | API 已有，未切換（待排） |
-| dwg_batch_tool | `pipeline` 的 file_id／parsed_at | `engkit.hashing.sha256_text`／`utc_timestamp` | API 已有，未切換 |
-| dwg_batch_tool | `common.log_error`（資料夾形式） | `engkit.logs.log_error` | API 已有，未切換（待排） |
-| dwg_batch_tool | `pipeline.py` 錯誤行 `file=… stage=…` | `engkit.logs.format_error` | API 已有，未切換 |
-| dwg_batch_tool | `common.decode_console` | `engkit.logs.decode_console` | API 已有，未切換（待排） |
-| dwg_batch_tool | `common.load_config` | `engkit.config.load_config` | 只比對記錄（C-1～C-5），未切換 |
-| dwg_batch_tool | `common.resolve` | `engkit.config.resolve_path` | 只比對記錄，未切換 |
+| dwg_batch_tool | `convert_single.sha256` | 薄包裝呼叫 `engkit.hashing.sha256_file`（保留 `n` 參數） | 已切換 |
+| dwg_batch_tool | `engineering_data.digest` | 薄包裝呼叫 `engkit.hashing.sha256_file` | 已切換 |
+| dwg_batch_tool | `convert_single.copy_hashed` | 薄包裝呼叫 `engkit.hashing.copy_hashed` | 已切換 |
+| dwg_batch_tool | `pipeline` 的 file_id／parsed_at（單行內嵌運算式） | `engkit.hashing.sha256_text`／`utc_timestamp` | 不切換（H-7） |
+| dwg_batch_tool | `common.log_error` | 保留 `cfg`／資料夾兩種呼叫，寫入改呼叫 `engkit.logs.log_error` | 已切換 |
+| dwg_batch_tool | `pipeline.py` 錯誤行 `file=… stage=…` | `engkit.logs.format_error` | 不切換（H-7：單行內嵌，格式相同但改寫呼叫點無實益） |
+| dwg_batch_tool | `common.decode_console` | `engkit.logs.decode_console`（`common` 重新匯出，呼叫點不變） | 已切換 |
+| dwg_batch_tool | `common.load_config` | 薄包裝呼叫 `engkit.config.load_config(ROOT, path)`；找不到設定時轉回一般 `FileNotFoundError`（C-8） | 已切換 |
+| dwg_batch_tool | `common.resolve` | 薄包裝呼叫 `engkit.config.resolve_path(cfg, key, ROOT)` | 已切換 |
 | MEP_tray | `versioning.file_sha256` | `engkit.hashing.sha256_file`（結果相同） | 未切換 |
 | revit-crosscheck | `cli.load_config`（`utf-8-sig`） | `engkit.config.load_config(encoding="utf-8-sig")` | 未切換（必填鍵檢查不屬 config） |
 
@@ -61,7 +62,7 @@
 ## 遺留項
 
 - scada 預設 CSV 路徑（以腳本資料夾為準）與 MEP 輸出沙箱：S3 只記錄（P-8），不切換。
-- dwg 的 hashing／logs／config 切換尚未排入計畫的任何 Task，需決定排在哪一步。
+- dwg 的 hashing／logs／config 已於 2026-12-17 切換（計畫外追加）；`pipeline` 單行內嵌的雜湊／時間／錯誤格式不切換（H-7）。
 - errors.log 四欄位只在 dwg pipeline 使用（L-2）；是否統一其他呼叫點屬行為修正，待確認。
 - JSON 物件雜湊不收進 engkit（H-5）；JSON 寫出不收（E-7）。
 - HTML 樣板不統一（D-12）；revit-crosscheck CSV 不切換（E-3、D-17）。

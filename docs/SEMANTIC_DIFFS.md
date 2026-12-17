@@ -91,3 +91,10 @@
 | CLI-2 | exit code | scada validate／report：0／1；dwg env_check：0／3；revit-crosscheck：0／1／2（2＝輸入錯誤） | 轉發子命令回傳工具自身 exit code（D-16）；engkit 自身的用法錯誤用 2（argparse 慣例），找不到工具腳本用 3 |
 | CLI-3 | 子命令覆蓋 | scada 無環境檢查；dwg 的轉檔／分析由 GUI 與 `run.bat` 驅動，沒有單一輸入檔的驗證或報表入口；MEP_tray 無 CLI | 只接 `validate`／`report scada-racks` 與 `env-check dwg-batch-tool`；其餘組合 exit 2 並列出支援的子命令。revit-crosscheck 於 S8 決定 |
 | CLI-4 | `hash` | 各工具沒有獨立的雜湊指令（dwg 在轉檔流程內做前後比對） | engkit 新增：`<sha256>  <路徑>`（同 sha256sum 格式），唯讀開檔；無法讀取的檔案印到 stderr 並繼續，最後 exit 1 |
+
+## 追加：dwg 的 hashing／logs／config 切換（2026-12-17）
+
+| # | 項目 | 現況 | engkit 決策 |
+|---|---|---|---|
+| H-7 | dwg `pipeline` 單行內嵌運算 | `file_id=hashlib.sha256(str(path).encode()).hexdigest()`、`parsed_at=datetime.now(timezone.utc).isoformat()`、錯誤行 `file=… stage=…` 都寫在同一個運算式裡 | 不切換：結果與 `sha256_text`／`utc_timestamp`／`format_error` 相同，改寫呼叫點只會增加風險。`evidence_schema` 的時間與 JSON 雜湊也不動（H-5） |
+| C-8 | 找不到設定的例外型別 | dwg 原本拋一般 `FileNotFoundError`；engkit 拋子類別 `ConfigNotFoundError` | dwg 的 `common.load_config` 攔下後以相同訊息改拋一般 `FileNotFoundError`（`from None`），traceback 與 `type(e).__name__` 維持 `FileNotFoundError` |

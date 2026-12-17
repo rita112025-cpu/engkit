@@ -49,9 +49,9 @@ dwg_batch_tool 在 S3、S4 也用原 venv（沒裝 engkit，經 `engkit_bootstra
 
 | 模組 | scada-rack-dynamo | dwg_batch_tool | MEP_tray | revit-crosscheck |
 |---|---|---|---|---|
-| hashing | 無對象 | 未切換（遺留） | 不切換：JSON 物件雜湊（H-5） | 無對象 |
-| logs | ✅ `safe_console_output` | 未切換（遺留，L-2） | 無對象 | 無對象 |
-| config | 無對象（C-6，沒有設定檔） | 未切換（遺留） | 無對象 | 不切換：必填鍵檢查不屬 config |
+| hashing | 無對象 | ✅ `sha256`、`copy_hashed`、`engineering_data.digest` | 不切換：JSON 物件雜湊（H-5） | 無對象 |
+| logs | ✅ `safe_console_output` | ✅ `log_error`、`decode_console`（訊息格式不統一，L-2） | 無對象 | 無對象 |
+| config | 無對象（C-6，沒有設定檔） | ✅ `load_config`、`resolve` | 無對象 | 不切換：必填鍵檢查不屬 config |
 | paths | 不切換：預設 CSV 路徑（P-8） | ✅ `short_path`、`is_script_safe`、`safe_tmpdir`、`is_ansi_representable`、`require_writable`、`ensure_output_outside_inputs`、`is_within` | 不切換：輸出沙箱（P-8） | 無對象 |
 | exporters | ✅ `replace_atomically` | ✅ `write_csv`（4 處） | 無對象 | 不切換（D-17） |
 | validators | ✅ `Issue`、`ERROR`／`WARNING`、`parse_finite`、`count_levels`、`exit_code`、`duplicate_key` | 不切換：證據分類（D-13） | 不切換：`Finding.status` | 不切換（D-17） |
@@ -62,7 +62,7 @@ dwg_batch_tool 在 S3、S4 也用原 venv（沒裝 engkit，經 `engkit_bootstra
 
 ## 5. 語意差異與決策總表
 
-- 語意差異：[SEMANTIC_DIFFS.md](SEMANTIC_DIFFS.md) 共 49 條（H-1～6、L-1～6、C-1～7、P-1～8、E-1～7、V-1～6、G-1～5、CLI-1～4）。
+- 語意差異：[SEMANTIC_DIFFS.md](SEMANTIC_DIFFS.md) 共 51 條（H-1～7、L-1～6、C-1～8、P-1～8、E-1～7、V-1～6、G-1～5、CLI-1～4）。
 - 決策：[DECISIONS.md](DECISIONS.md) D-01～D-17。其中跟計畫不同的有：
   - D-12：HTML 樣板不統一。
   - D-13：dwg 資料檢查不切換。
@@ -74,7 +74,7 @@ dwg_batch_tool 在 S3、S4 也用原 venv（沒裝 engkit，經 `engkit_bootstra
 
 ## 6. 遺留項
 
-1. dwg_batch_tool 的 hashing／logs／config 還沒切換，計畫裡也沒有排進任何 Task。
+1. ~~dwg_batch_tool 的 hashing／logs／config 還沒切換~~：2026-12-17 已切換（計畫外追加），dwg 套件兩個 venv 都是 521 passed、26 skipped。
 2. errors.log 四欄位只有 dwg pipeline 在用（L-2）；要不要統一到其他呼叫點屬於行為修正，還沒決定。
 3. `float()` 接受底線與全形數字（V-3），照原行為保留。
 4. `tests/parity/sources.py` 仍會退回同層的原 repo（D-02 過渡期）。
