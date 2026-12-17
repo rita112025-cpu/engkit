@@ -63,12 +63,12 @@
 
 - scada 預設 CSV 路徑（以腳本資料夾為準）與 MEP 輸出沙箱：S3 只記錄（P-8），不切換。
 - dwg 的 hashing／logs／config 已於 2026-12-17 切換（計畫外追加）；`pipeline` 單行內嵌的雜湊／時間／錯誤格式不切換（H-7）。
-- errors.log 四欄位只在 dwg pipeline 使用（L-2）；是否統一其他呼叫點屬行為修正，待確認。
+- errors.log 四欄位只在 dwg pipeline 使用（L-2）；2026-12-17 決定維持現狀，不統一（D-19）。
 - JSON 物件雜湊不收進 engkit（H-5）；JSON 寫出不收（E-7）。
 - HTML 樣板不統一（D-12）；revit-crosscheck CSV 不切換（E-3、D-17）。
-- `float()` 接受底線與全形數字（V-3），照原行為保留；若要收緊屬行為修正。
+- `float()` 接受底線與全形數字（V-3）；2026-12-17 決定維持接受（D-19）。
 - revit-crosscheck 不接入 CLI（D-17），exit 2 照原行為，不需對應。
-- scada `DynamoSyncTest` 既有失敗（`.dyn` 內嵌程式未同步），不在 engkit 範圍。
+- scada `DynamoSyncTest` 既有失敗（`.dyn` 內嵌程式未同步），不在 engkit 範圍；2026-12-17 決定先不動（D-19），需在 Revit／Dynamo 實跑驗收才能處理。
 
 ## 測試基線
 

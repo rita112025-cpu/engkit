@@ -75,11 +75,11 @@ dwg_batch_tool 在 S3、S4 也用原 venv（沒裝 engkit，經 `engkit_bootstra
 ## 6. 遺留項
 
 1. ~~dwg_batch_tool 的 hashing／logs／config 還沒切換~~：2026-12-17 已切換（計畫外追加），dwg 套件兩個 venv 都是 521 passed、26 skipped。
-2. errors.log 四欄位只有 dwg pipeline 在用（L-2）；要不要統一到其他呼叫點屬於行為修正，還沒決定。
-3. `float()` 接受底線與全形數字（V-3），照原行為保留。
-4. `tests/parity/sources.py` 仍會退回同層的原 repo（D-02 過渡期）。
-5. dwg pipeline 的 golden 含 `python` 欄位，換 Python 版本時要重新產生。
-6. scada DynamoSyncTest 的既有失敗不在 engkit 範圍。另外，`.dyn` 只要重新貼入內嵌程式，就要同步 `scada_racks.py`。
+2. ~~errors.log 四欄位要不要統一~~：2026-12-17 決定維持現狀（D-19），CLAUDE.md 描述已改成符合現況。
+3. ~~`float()` 接受底線與全形數字~~：2026-12-17 決定維持接受（D-19）。
+4. ~~`tests/parity/sources.py` 會退回同層的原 repo~~：已移除；`ENGKIT_SRC_<TOOL>` 路徑錯誤時改為直接報錯（D-19）。
+5. ~~dwg pipeline 的 golden 含 `python` 欄位~~：已移除，golden 從原 repo 重新產生，只少了這一行。
+6. scada DynamoSyncTest 的既有失敗不在 engkit 範圍，2026-12-17 決定先不動（D-19）；處理時要在 Revit／Dynamo 實跑驗收。另外，`.dyn` 只要重新貼入內嵌程式，就要同步 `scada_racks.py`。
 7. ~~dwg `config.example.json` 的 `output_dir` 指向 `D:/drawings/output`~~：2026-12-17 改為相對路徑 `output`（D-18，`fix(dwg-batch-tool)`）。
 8. commit 前綴有 `dwg-batch-tool` 和 `dwg_batch_tool` 兩種寫法、`scada-rack-dynamo` 和 `scada_rack_dynamo` 兩種寫法；歷史不改寫，之後統一用連字號。
 9. `engkit.exe` 要重新執行 `pip install -e .` 才會產生。

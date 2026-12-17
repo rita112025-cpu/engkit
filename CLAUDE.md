@@ -21,7 +21,7 @@ engkit/
     config.py        # 設定檔載入（JSON）、範本預設、機敏欄位不回寫
     paths.py         # 路徑解析：相對路徑以專案根為基準、中文/空白路徑、輸出樹排除、長路徑
     hashing.py       # SHA-256、轉檔前後完整性比對、檔案索引紀錄
-    logs.py          # errors.log 統一格式（file/stage/exception/message）、stdout/stderr 捕捉
+    logs.py          # errors.log 行格式 [時間] 訊息、四欄位格式產生器、主控台解碼與輸出
     exporters.py     # CSV/JSON/HTML 報表輸出（含空資料仍寫表頭、覆寫失敗保留舊版）
     geometry.py      # 不建立（D-15）：四工具無共用幾何運算，幾何留在各工具
     validators.py    # 資料驗證：缺欄、重複 key、非有限數值、exit code 語意
@@ -43,7 +43,7 @@ engkit/
 - `config.py`：`config.json` 不進版本控制；範本 `config.example.json` 的預設（空字串路徑、`input_dir`）照舊，`output_dir` 自 D-18 起為相對路徑 `output`（工具根目錄下、已 gitignore）；找不到必填路徑時以明確錯誤停止，不自動猜測（對應 dwg_batch_tool 的 `env_check` exit 3 語意）。
 - `paths.py`：相對路徑以專案根為基準；輸出目錄位於輸入目錄內時自動排除輸出樹；中文與空白路徑的 ASCII 暫存檔名策略（優先 `output\logs\tmp`，其次 8.3 短路徑、`%TEMP%`、`C:\Users\Public`）；長路徑、鎖定、無寫入權限的錯誤可追蹤（處理存在、真實案例未測的事實保留）。
 - `hashing.py`：SHA-256 計算與「轉檔前後比對」流程；檔案索引含 SHA-256 與 UTC 時間；**來源檔唯讀承諾**：任何 engkit API 不得開啟來源檔寫入。
-- `logs.py`：`errors.log` 欄位固定 file、stage、exception type、message；單一項目失敗記錄後繼續批次；GUI/CLI 分別由呼叫端決定呈現。
+- `logs.py`：`errors.log` 每行 `[本機時間到秒] 訊息`；四欄位（file、stage、exception type、message）由 `format_error` 產生，目前只有 dwg pipeline 使用，其他呼叫點維持各自的訊息格式、不強制統一（2026-12-17 決策 D-19）；單一項目失敗記錄後繼續批次；GUI/CLI 分別由呼叫端決定呈現。
 - `exporters.py`：CSV 逐列寫、標準 CSV 無資料仍輸出表頭；覆寫單一檔案失敗時保留舊版。Excel 需要 openpyxl，缺少時仍產生其他輸出，**訊息由各工具沿用原行為**：scada-rack-dynamo 的 `report_racks.py` 印「保留舊檔：未安裝 openpyxl（不會自動安裝）」，dwg_batch_tool 記 `SKIPPED_DEPENDENCY`（2026-12-11 決策 D-11）。HTML 各工具版型不同，不統一樣板（SEMANTIC_DIFFS E-5）。
 - `geometry.py`：**不建立**（2026-12-17 決策 D-15）。MEP_tray 的盒運算只有 MEP 使用，且搬出會讓 manifest `engine.code_sha256` 漏算影響結果的程式；scada 的偏移／旋轉直接呼叫 Revit API、只在 Dynamo 執行。幾何留在各工具；原則仍是**不做單位換算、不從名稱猜數值**（各工具自身的公尺↔mm、mm↔英尺換算維持原狀）。
 - `validators.py`：缺欄/缺編號/重複編號/非有限數字為「錯誤」（exit 1）；備註待確認、關鍵字未命中、找不到模型為「警告」（不影響 exit）；對應 scada-rack-dynamo `validate_racks.py` 的分類。

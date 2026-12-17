@@ -33,7 +33,7 @@ python -m venv .venv
 - 型別檢查用 mypy `--strict`，範圍是 `src/`（決策見 [docs/DECISIONS.md](docs/DECISIONS.md) D-01）。
 - pytest 暫存目錄固定在專案內 `.pytest_tmp`，不用 `%TEMP%`。
 - 更新 golden 快照：`.venv\Scripts\python -m pytest tests\parity --update-golden`（只在確認新輸出正確時執行）。
-- parity 測試找原工具的順序：環境變數 `ENGKIT_SRC_<TOOL>` → `tools/<tool>/` → 同層原 repo（過渡期，見 DECISIONS D-02）。
+- parity 測試找原工具：有設環境變數 `ENGKIT_SRC_<TOOL>` 就只用它（路徑不存在會直接報錯，用於從原 repo 產生 golden）；沒設就用 `tools/<tool>/`（D-19）。
 
 ## 統一 CLI
 

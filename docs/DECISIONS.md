@@ -7,7 +7,7 @@
 - 範圍：`python -m mypy src --strict` 零錯誤；`tests/` 不強制 strict（parity 測試大量呼叫原工具腳本）。
 
 ## D-02 工具納入方式：git archive（已定，2026-12-11 使用者確認）
-- S0–S1 期間不複製，parity 測試以 `tests/parity/sources.py` 唯讀讀取原位置。解析順序：環境變數 `ENGKIT_SRC_<TOOL>` → `tools/<tool>/` → 同層原 repo。找不到就 skip 並標「待補」。
+- S0–S1 期間不複製，parity 測試以 `tests/parity/sources.py` 唯讀讀取原位置。解析順序：環境變數 `ENGKIT_SRC_<TOOL>` → `tools/<tool>/` → 同層原 repo。找不到就 skip 並標「待補」。（同層退回已於 D-19 移除。）
 - S2 起：以 `git archive HEAD` 匯出**已提交**內容到 `tools/<tool>/`（scada 用 `HEAD:SCADA機櫃`），各自的 `SOURCE.md` 記下來源 repo 與 commit。四個工具一次匯入（dwg 235、MEP 104、revit-cc 20、scada 26 個檔）。理由：
   - 不帶入未提交修改（dwg_batch_tool、MEP_tray 目前都有）、`venv/`、`.claude/worktrees/`、輸出資料夾與 `config.json`；
   - 切換時要改原工具程式（改呼叫 engkit），不應直接改原 repo。
@@ -89,3 +89,10 @@
 - `tools/dwg_batch_tool/config.example.json` 的 `output_dir` 由 `D:/drawings/output` 改為 `output`，解析為 `tools/dwg_batch_tool/output`（工具 `.gitignore` 已排除 `output/`）。
 - 原因：沒有 `config.json` 時，env_check 失敗、GUI 與批次輸出都會寫到 repo 外（S7 曾因此在測試中誤建 `D:\drawings\output`）。
 - 這是行為修正，以獨立的 `fix(dwg-batch-tool)` commit 提交，不與搬移混在一起。`input_dir` 只讀，維持 `D:/drawings/input`。已有 `config.json` 的電腦不受影響。
+
+## D-19 遺留項結案（已定，2026-12-17 使用者確認）
+- errors.log 四欄位：維持現狀，只有 dwg pipeline 使用 `format_error`；其他呼叫點的訊息不改。CLAUDE.md 第 2、3 節的 logs 描述改成符合現況。
+- 數字解析：`parse_finite` 維持接受底線（`1_000`）與全形數字（V-3）。
+- scada DynamoSyncTest：先不動；要決定以哪一邊為準並在 Revit／Dynamo 實跑驗收，不在本機處理。
+- parity 原始碼解析：移除同層原 repo 的過渡期退回（結束 D-02 的過渡安排）；`ENGKIT_SRC_<TOOL>` 有設就只用它，路徑不存在直接報錯，避免產生 golden 時默默改用 `tools/`。
+- dwg pipeline golden 移除 `python` 欄位（只是執行環境資訊）；從原 repo 重新產生，差異只有這一行。
