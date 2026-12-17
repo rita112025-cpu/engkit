@@ -1,7 +1,10 @@
 """Shared helpers: config, error log, text decoding."""
 import json
-import datetime
 from pathlib import Path
+
+import engkit_bootstrap  # noqa: F401  (engkit on sys.path during migration)
+from engkit import logs as _logs
+from engkit.logs import decode_console  # noqa: F401  (callers import it from common)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -79,21 +82,4 @@ def log_error(cfg_or_dir, msg):
         d = resolve(cfg_or_dir, "output_dir") / "logs"
     else:
         d = Path(cfg_or_dir)
-    d.mkdir(parents=True, exist_ok=True)
-    ts = datetime.datetime.now().isoformat(timespec="seconds")
-    with open(d / "errors.log", "a", encoding="utf-8") as f:
-        f.write(f"[{ts}] {msg}\n")
-
-
-def decode_console(data: bytes) -> str:
-    """accoreconsole writes UTF-16 (with BOM) when redirected; fall back to utf-8/mbcs."""
-    if data[:2] in (b"\xff\xfe", b"\xfe\xff"):
-        return data.decode("utf-16", errors="replace")
-    if b"\x00" in data[:200]:
-        return data.decode("utf-16-le", errors="replace")
-    for enc in ("utf-8", "mbcs"):
-        try:
-            return data.decode(enc)
-        except UnicodeDecodeError:
-            continue
-    return data.decode("utf-8", errors="replace")
+    _logs.log_error(d, msg)
