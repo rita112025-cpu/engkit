@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 import engkit_bootstrap  # noqa: F401  (engkit on sys.path during migration)
+from engkit import config as _config
 from engkit import logs as _logs
 from engkit.logs import decode_console  # noqa: F401  (callers import it from common)
 
@@ -14,25 +15,15 @@ def load_config(path=None):
 
     An explicit path that does not exist raises FileNotFoundError as usual.
     """
-    if path:
-        p = Path(path)
-    else:
-        p = ROOT / "config.json"
-        if not p.exists():
-            example = ROOT / "config.example.json"
-            if not example.exists():
-                raise FileNotFoundError(
-                    f"找不到設定檔：{p}（也找不到 {example}）。"
-                    "請複製 config.example.json 為 config.json 後再修改路徑。")
-            p = example
-    with open(p, encoding="utf-8") as f:
-        cfg = json.load(f)
-    return cfg
+    try:
+        return _config.load_config(ROOT, path)
+    except _config.ConfigNotFoundError as exc:
+        # Keep the original exception type: tracebacks and type(exc).__name__ stay "FileNotFoundError".
+        raise FileNotFoundError(str(exc)) from None
 
 
 def resolve(cfg, key):
-    p = Path(cfg[key])
-    return p if p.is_absolute() else ROOT / p
+    return _config.resolve_path(cfg, key, ROOT)
 
 
 THIS_RUN_FILE = "converted_this_run.json"
