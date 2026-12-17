@@ -1,0 +1,8 @@
+{
+  "exit_code": 2,
+  "files": {},
+  "stderr": [
+    "錯誤：設定檔缺少 model.key（編號欄位名稱）"
+  ],
+  "stdout": []
+}
